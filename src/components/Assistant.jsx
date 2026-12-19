@@ -50,7 +50,7 @@ export default function Assistant({ large }) {
   // desktop modal (see DeskTop.jsx's useFullBoundsStatus), so let the
   // conversation use more of that room before it needs to scroll internally.
   const isMobile = window.matchMedia('(max-width: 900px)').matches;
-  const messagesMaxHeight = isMobile ? 440 : large ? 300 : 160;
+  const messagesMaxHeight = isMobile ? 440 : large ? 300 : 120;
 
   return (
     <div style={{ marginTop: 6 }}>

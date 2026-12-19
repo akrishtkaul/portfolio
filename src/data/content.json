@@ -9,7 +9,7 @@
       "Musician & Breakdancer"
     ],
     "bio": [
-      "Whether it's building a full-stack web app, writing safety-critical firmware for a race car, or shipping an AI feature, I love taking ideas from concept to reality. My foundation in software engineering spans full-stack development, backend systems, and low-level embedded work, and I'm just as comfortable building close to the hardware as I am building on top of it."
+      "Whether it's shipping an AI agent to production, writing safety-critical firmware for a race car, or building a full-stack app from scratch, I love taking ideas from concept to reality. My work spans backend systems, full-stack development, and low-level embedded work, and I'm just as comfortable designing a PCB as I am building the UI that runs on top of it. I care about building things that hold up in the real world, and I enjoy teaching and working with others along the way."
     ],
     "personalNote": "When I'm not coding or sketching circuits, you'll find me making music, breakdancing, or grappling with my sparring mates.",
     "assistantContext": [
@@ -32,10 +32,10 @@
     },
     "skills": {
       "languages": ["Python", "Java", "C++", "JavaScript/TypeScript", "SQL", "C", "Bash"],
-      "backend": ["Spring Boot", "REST APIs", "FastAPI", "Google App Engine", "Kubernetes", "Docker", "PostgreSQL", "Git"],
+      "backend": ["REST APIs", "Spring Boot", "Node.js", "FastAPI", "PostgreSQL", "MongoDB", "Docker", "Kubernetes", "Linux", "Git"],
       "frontend": ["React", "React Native", "Next.js", "Tailwind CSS", "shadcn/ui", "Figma"],
       "firmware": ["Altium Designer", "KiCad", "Embedded C/C++", "STM32", "LTSpice"],
-      "ai": ["Claude/OpenAI/Gemini APIs", "LLM tool calling", "Agent design", "RAG", "Vector search", "MCP"]
+      "ai": ["OpenAI, Claude, and Gemini APIs", "Agentic workflows", "Tool calling", "MCP", "RAG", "Vector search"]
     }
   },
 
@@ -78,7 +78,7 @@
       "id": "coursework",
       "parent": "columbia",
       "school": "Relevant Coursework",
-      "degree": "Data Structures in Java · Databases · Artificial Intelligence · Advanced Software Engineering · UI Design",
+      "degree": "Data Structures in Java · Computer Networks · Embedded Systems · Databases · Advanced Software Engineering · Artificial Intelligence · UI Design",
       "dates": "",
       "detail": "",
       "honors": []
@@ -96,6 +96,22 @@
 
   "items": [
     {
+      "id": "amazon",
+      "type": ["experience"],
+      "featured": true,
+      "professional": true,
+      "org": "Amazon",
+      "role": "Incoming SDE Intern",
+      "name": "Orders Team",
+      "dates": "Summer 2027",
+      "url": "https://www.amazon.jobs/",
+      "description": "Joining the Orders team in Seattle.",
+      "tags": ["Software Engineering"],
+      "details": [
+        "Joining the Orders team in Seattle"
+      ]
+    },
+    {
       "id": "eulerity",
       "type": ["experience"],
       "featured": true,
@@ -106,10 +122,11 @@
       "dates": "May 2026 - Present",
       "url": "https://www.eulerity.ai/",
       "description": "Production backend for an AI-driven ad platform automating multi-channel campaign deployment for small businesses.",
-      "tags": ["Java 17", "Spring Boot", "Google Ads API", "Twilio", "REST"],
+      "tags": ["Java 25", "Spring Boot", "REST", "Twilio", "LLM Agents", "Jira"],
       "details": [
-        "Removed manual first-pass triage from a 7-engineer on-call rotation by building an autonomous triage agent that investigates 20–30 bug tickets/week, escalating to a human via a policy gate whenever a change would delete code",
+        "Automated first-pass triage for a 7-engineer on-call rotation with a Jira-triggered agent that routes and investigates 20–30 bug tickets/week using multiple LLMs, escalating to a human before any code deletion",
         "Reduced fake-data integration time by 90% and closed 5 prod-reachable vulnerabilities across 42 Java endpoints by refactoring scattered servlet logic into a three-layer architecture enforced via pre-commit hooks",
+        "Built Spring Boot REST APIs for franchise call transcription, integrating Twilio's Deepgram add-on behind a per-franchise rollout flag and serving TXT, CSV, and JSON with a 90-day retention cron and 23 unit tests",
         "Replaced a Greenhouse contract, saving $8K/year, by co-building an in-house ATS designed to scale to 3,000 annual applications, with role-specific assessments and AI detection of LLM-generated responses",
         "Removed manual per-location uploads and engineering involvement from franchise onboarding by shipping a self-serve tool publishing 500 posts across 50 locations per batch"
       ]
@@ -142,10 +159,11 @@
       "dates": "Sep 2025 - Present",
       "url": "https://www.instagram.com/columbiafsae/",
       "description": "Safety-critical embedded firmware for a high-voltage battery management system and driver dashboard on a Formula SAE race car.",
-      "tags": ["C", "C++", "STM32G4", "SPI", "CAN", "Embedded", "React"],
+      "tags": ["C", "C++", "STM32G4", "SPI", "CAN", "PCB Design", "React"],
       "details": [
         "Achieved 10 ms contactor response and 100 ms CAN fault broadcast on a safety-critical high-voltage BMS by writing STM32G4 C/C++ firmware that monitors 14 cells via the ADBMS6830 over SPI across 6 concurrent tasks",
-        "Building the steering-wheel dashboard for the 2027 FSAE competition car, streaming 14 cell readings, torque at all four wheels, and track speed, and giving the driver live wheel-torque control (C/C++ firmware, React UI)",
+        "Building the steering-wheel dashboard for the 2027 FSAE competition car, from its custom PCB to C/C++ firmware and a React UI, streaming 14 cell readings, four-wheel torque, and track speed with live torque control",
+        "Train new members in embedded C/C++, code documentation, and software engineering practices, and built Claude skills that review the team's C/C++, Python, MATLAB, and assembly, cutting code review time by 40%",
         "Diagnosed and eliminated a critical SPI hang in the ADBMS6830 driver that could freeze the entire BMS loop indefinitely, replacing HAL_MAX_DELAY with a 500 ms timeout for fail-safe recovery"
       ]
     },
@@ -159,10 +177,11 @@
       "name": "Wine Discovery iOS App",
       "dates": "Sep 2026 - Present",
       "url": null,
-      "description": "React Native iOS wine app with 50 users, built loading/empty/error states across core screens for a polished production experience.",
-      "tags": ["React Native", "iOS", "TypeScript"],
+      "description": "Beli-style social wine app for iOS, launched in December 2026 and now at 200+ users.",
+      "tags": ["React Native", "iOS", "TypeScript", "PostgreSQL", "Supabase"],
       "details": [
-        "Shipped loading, empty, and error states across the home, catalog, and scanner screens of a React Native iOS wine app with 50 users, replacing blank flashes with skeletons and adding retry and scan-the-bottle fallbacks"
+        "Building the PostgreSQL database and social layer for a Beli-style React Native iOS wine app that launched in December 2026 and grew to 200+ users, designing the schema and shipping Supabase migrations through reviewed PRs",
+        "Shipped loading, empty, and error states across the home, catalog, and scanner screens, replacing blank flashes with skeletons and adding retry and scan-the-bottle fallbacks"
       ]
     },
     {
@@ -211,6 +230,22 @@
       "tags": ["Python", "React", "Node.js", "Gemini API", "Alpaca API", "MCP"],
       "details": [
         "Built an agentic trading copilot where users speak to an LLM that calls typed tools to place schema-validated trades, track portfolios, and pull market news, with audit trails constraining hallucinations across 50+ trades"
+      ]
+    },
+    {
+      "id": "minishell",
+      "type": ["project"],
+      "featured": false,
+      "professional": true,
+      "org": null,
+      "role": null,
+      "name": "Minishell",
+      "dates": "2026",
+      "url": null,
+      "description": "A mini Unix shell in C with built-in commands, process management, and safe signal handling.",
+      "tags": ["C", "Linux", "Bash"],
+      "details": [
+        "Built a mini Unix shell in C with a working-directory-aware prompt, built-in cd and exit, fork/exec command execution, safe SIGINT handling, and parent-child process synchronization"
       ]
     },
     {

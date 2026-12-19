@@ -36,8 +36,8 @@ export default function DeskTop({ app, large = false, mobile = false, toggleLabe
   // fixed-size status window — it's sized to fit the tiny scene rect it
   // sits in. Large (expanded) and mobile both have real room to spare, so
   // they use the same full-bleed footprint as an open app window instead.
-  const statusW = 372;
-  const statusH = 228;
+  const statusW = 316;
+  const statusH = 188;
   const useFullBoundsStatus = large || mobile;
   // Keep the icon column clear of the app window so icons stay visible and
   // clickable (to switch apps or close the active one) while a window is open.
@@ -112,8 +112,12 @@ export default function DeskTop({ app, large = false, mobile = false, toggleLabe
                 right: 12,
                 bottom: 12,
                 width: statusW,
-                maxWidth: 'calc(100% - 24px)',
+                // Stay inside the app window's footprint (right of the icon
+                // column, below the toggle) so an open app fully covers it
+                // instead of its edges peeking out behind the app window.
+                maxWidth: `calc(100% - ${iconColumnWidth + 18}px)`,
                 height: statusH,
+                maxHeight: `calc(100% - ${appTopInset + 18}px)`,
                 background: '#0B0F1B',
                 border: '1px solid #1E2532',
                 display: 'flex',
