@@ -13,7 +13,7 @@
     ],
     "personalNote": "When I'm not coding or sketching circuits, you'll find me making music, breakdancing, or grappling with my sparring mates.",
     "assistantContext": [
-      "Rising junior as of Fall 2026 (freshman year at Boston University, then transferred to Columbia).",
+      "Junior at Columbia, graduating May 2028 (spent freshman year at Boston University, then transferred to Columbia).",
       "Collaborative and outgoing, and works well in team settings.",
       "My favorite color is blue, and I love studying and food crawling in NYC.",
       "Some things I like to do for fun: play guitar, play piano, sing, edit videos, breakdance, Brazilian jiu-jitsu, and host parties.",
@@ -46,7 +46,8 @@
       "degree": "B.S. Computer Science",
       "dates": "Sep 2025 - May 2028",
       "detail": "School of Engineering and Applied Science",
-      "honors": ["Dean's List", "GPA: 3.73/4.00"]
+      "honors": ["Dean's List", "Class of 2021 Scholarship", "GPA: 3.73/4.00"],
+      "professionalHonors": ["Dean's List", "GPA: 3.73/4.00"]
     },
     {
       "id": "columbia-clubs",
@@ -78,7 +79,7 @@
       "id": "coursework",
       "parent": "columbia",
       "school": "Relevant Coursework",
-      "degree": "Data Structures in Java · Computer Networks · Embedded Systems · Databases · Advanced Software Engineering · Artificial Intelligence · UI Design",
+      "degree": "Data Structures in Java · Databases · Advanced Software Engineering · Artificial Intelligence · UI Design · Computer Networks (Spring 2027) · Embedded Systems (Spring 2027)",
       "dates": "",
       "detail": "",
       "honors": []
@@ -132,6 +133,23 @@
       ]
     },
     {
+      "id": "glug",
+      "type": ["experience"],
+      "featured": true,
+      "professional": true,
+      "org": "Glug",
+      "role": "Founding Engineer",
+      "name": "Wine Discovery iOS App",
+      "dates": "Sep 2026 - Present",
+      "url": null,
+      "description": "Beli-style social wine app for iOS, launched in December 2026 and now at 200+ users.",
+      "tags": ["React Native", "iOS", "TypeScript", "PostgreSQL", "Supabase"],
+      "details": [
+        "Building the PostgreSQL database and social layer for a Beli-style React Native iOS wine app that launched in December 2026 and grew to 200+ users, designing the schema and shipping Supabase migrations through reviewed PRs",
+        "Shipped loading, empty, and error states across the home, catalog, and scanner screens, replacing blank flashes with skeletons and adding retry and scan-the-bottle fallbacks"
+      ]
+    },
+    {
       "id": "columbia-ta",
       "type": ["experience"],
       "featured": true,
@@ -165,23 +183,6 @@
         "Building the steering-wheel dashboard for the 2027 FSAE competition car, from its custom PCB to C/C++ firmware and a React UI, streaming 14 cell readings, four-wheel torque, and track speed with live torque control",
         "Train new members in embedded C/C++, code documentation, and software engineering practices, and built Claude skills that review the team's C/C++, Python, MATLAB, and assembly, cutting code review time by 40%",
         "Diagnosed and eliminated a critical SPI hang in the ADBMS6830 driver that could freeze the entire BMS loop indefinitely, replacing HAL_MAX_DELAY with a 500 ms timeout for fail-safe recovery"
-      ]
-    },
-    {
-      "id": "glug",
-      "type": ["experience"],
-      "featured": true,
-      "professional": true,
-      "org": "Glug",
-      "role": "Founding Engineer",
-      "name": "Wine Discovery iOS App",
-      "dates": "Sep 2026 - Present",
-      "url": null,
-      "description": "Beli-style social wine app for iOS, launched in December 2026 and now at 200+ users.",
-      "tags": ["React Native", "iOS", "TypeScript", "PostgreSQL", "Supabase"],
-      "details": [
-        "Building the PostgreSQL database and social layer for a Beli-style React Native iOS wine app that launched in December 2026 and grew to 200+ users, designing the schema and shipping Supabase migrations through reviewed PRs",
-        "Shipped loading, empty, and error states across the home, catalog, and scanner screens, replacing blank flashes with skeletons and adding retry and scan-the-bottle fallbacks"
       ]
     },
     {
@@ -408,7 +409,7 @@
       "segments": [
         { "text": "founding eng @ ", "tone": "muted" },
         { "text": "Glug", "tone": "accent" },
-        { "text": " (React Native)", "tone": "muted" }
+        { "text": " — launched, 200+ users", "tone": "muted" }
       ]
     }
   ],

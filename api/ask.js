@@ -96,7 +96,7 @@ function buildSystemPrompt() {
   const itemLines = items
     .map((it) => {
       const kind = it.type.includes('experience') ? 'Experience' : 'Project';
-      const org = it.org ? `${it.org} — ` : '';
+      const org = it.org ? `${it.org}${it.role ? ` (${it.role})` : ''} — ` : '';
       const dates = !isPlaceholder(it.dates) ? ` (${it.dates})` : '';
       const desc = !isPlaceholder(it.description) ? it.description : '';
       const details = (it.details || []).filter((d) => !isPlaceholder(d)).join(' ');

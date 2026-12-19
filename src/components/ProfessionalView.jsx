@@ -232,8 +232,8 @@ export default function ProfessionalView() {
                       <span className="text-[#E7EDF5] font-semibold">{education.school}</span>
                       <span className="text-[#B8C4D4]">{education.degree}</span>
                       <span className="text-[#67788F] text-sm md:text-base">{education.dates}</span>
-                      {education.honors?.length > 0 && (
-                        <span className="text-[#F2B94A] font-medium">{education.honors.join(' · ')}</span>
+                      {(education.professionalHonors ?? education.honors)?.length > 0 && (
+                        <span className="text-[#F2B94A] font-medium">{(education.professionalHonors ?? education.honors).join(' · ')}</span>
                       )}
                     </div>
                   </div>
