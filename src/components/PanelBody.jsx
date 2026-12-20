@@ -4,6 +4,7 @@ import { isPlaceholder } from '../utils/placeholder';
 import profilePhoto from '../assets/akrisht_professional.jpg';
 import Assistant from './Assistant';
 import Gallery from './Gallery';
+import CaseStudy from './CaseStudy';
 import { FaChevronDown, FaEnvelope, FaExternalLinkAlt, FaGithub, FaLinkedin, FaMapMarkerAlt } from 'react-icons/fa';
 
 function stripUrl(url) {
@@ -180,6 +181,7 @@ function WorkView({ items }) {
   const projects = items.filter((i) => i.type.includes('project'));
   const ordered = [...projects.filter((i) => i.featured), ...projects.filter((i) => !i.featured)];
   const { open, allOpen, toggle, toggleAll } = useOpenSet(ordered.map((i) => i.id));
+  const [study, setStudy] = useState(null);
 
   return (
     <div>
@@ -208,12 +210,26 @@ function WorkView({ items }) {
               {isOpen && details.length > 0 && (
                 <div className="panel-reveal" style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid #171D28' }}>
                   <Bullets items={details} />
+                  {it.caseStudy && (
+                    <button
+                      type="button"
+                      className="panel-text-btn"
+                      style={{ marginTop: 10, color: '#60A5FA', fontSize: 10.5 }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setStudy(it);
+                      }}
+                    >
+                      read the write-up →
+                    </button>
+                  )}
                 </div>
               )}
             </div>
           );
         })}
       </div>
+      {study && <CaseStudy item={study} onClose={() => setStudy(null)} />}
     </div>
   );
 }
@@ -221,6 +237,7 @@ function WorkView({ items }) {
 function ExperienceView({ items }) {
   const exp = items.filter((i) => i.type.includes('experience'));
   const { open, allOpen, toggle, toggleAll } = useOpenSet(exp.map((i) => i.id));
+  const [study, setStudy] = useState(null);
 
   return (
     <div>
@@ -250,12 +267,26 @@ function ExperienceView({ items }) {
               {isOpen && details.length > 0 && (
                 <div className="panel-reveal" style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid #171D28' }}>
                   <Bullets items={details} />
+                  {it.caseStudy && (
+                    <button
+                      type="button"
+                      className="panel-text-btn"
+                      style={{ marginTop: 10, color: '#60A5FA', fontSize: 10.5 }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setStudy(it);
+                      }}
+                    >
+                      read the write-up →
+                    </button>
+                  )}
                 </div>
               )}
             </div>
           );
         })}
       </div>
+      {study && <CaseStudy item={study} onClose={() => setStudy(null)} />}
     </div>
   );
 }

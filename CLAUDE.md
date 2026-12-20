@@ -23,6 +23,7 @@ Pushing to `main` deploys. The owner usually asks to "commit and push" explicitl
 - **Desk scene + laptop placement:** `src/components/Scene.jsx`. Three scenes (morning / evening / night) in `public/*_scene_v3.webp`, 1344x756 drawn at 1440x810. `SCREEN_RECT` is the measured laptop screen; if the scene art changes, re-measure it (inner screen was x 425–918, y 268–566 in source px).
 - **Laptop desktop (icons, windows, assistant box):** `src/components/DeskTop.jsx`
 - **Laptop panels (about, edu, exp, projects, status):** `src/components/PanelBody.jsx`
+- **Write-ups (case studies):** an item's optional `caseStudy` ({ title, sections: [{ heading, body }] }) in content.json shows a "read the write-up" button on the laptop card (when expanded) and in the professional view; rendered by `src/components/CaseStudy.jsx`. Written: FSAE BMS, StonksGPT. Only use facts the owner confirmed (open questions: what the 500 ms timeout triggers and how it relates to 10 ms contactor response; StonksGPT trade count and who built the MCP server).
 - **Gallery app + photo viewer:** `src/components/Gallery.jsx` (exports `PHOTOS` and `Lightbox`, also used by the professional view's Photos strip)
 - **Professional view:** `src/components/ProfessionalView.jsx`
 - **Chat bot:** `src/components/Assistant.jsx` (UI) and `api/ask.js` (prompt built from content.json, including each item's role)

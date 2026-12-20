@@ -180,6 +180,31 @@
       "url": "https://www.instagram.com/columbiafsae/",
       "description": "Safety-critical embedded firmware for a high-voltage battery management system and driver dashboard on a Formula SAE race car.",
       "tags": ["C", "C++", "STM32G4", "SPI", "CAN", "PCB Design", "React"],
+      "caseStudy": {
+        "title": "Designing a battery management system for the failure path",
+        "sections": [
+          {
+            "heading": "The system",
+            "body": "Our car's battery management system runs on an STM32G4. It reads 14 cells through an ADBMS6830 over SPI and juggles 6 concurrent timed tasks: sensing, balancing, contactor control, and fault monitoring. Its whole job is to notice when something is wrong with a high-voltage pack and act on it fast."
+          },
+          {
+            "heading": "What broke",
+            "body": "The SPI driver called into the STM32 HAL with HAL_MAX_DELAY. That's fine until a transaction never completes. Then the call blocks forever, the entire BMS loop freezes with it, and the car silently loses visibility into cell health. No error, no fault, just a system that looks alive and isn't watching anything."
+          },
+          {
+            "heading": "The fix",
+            "body": "I traced the root cause by reading through the HAL internals instead of treating them as a black box, then replaced the blocking wait with a 500 ms timeout. A hung transaction is now a detectable fault with a recovery path, instead of a frozen loop."
+          },
+          {
+            "heading": "Result",
+            "body": "The firmware hits 10 ms contactor response and 100 ms CAN fault broadcast across all 6 tasks. I tested it together with two teammates on the electrical team."
+          },
+          {
+            "heading": "Takeaway",
+            "body": "In a safety-critical system you design for the failure path first. The happy path was never the problem here. The problem was one line that assumed the bus would always answer."
+          }
+        ]
+      },
       "details": [
         "Achieved 10 ms contactor response and 100 ms CAN fault broadcast on a safety-critical high-voltage BMS by writing STM32G4 C/C++ firmware that monitors 14 cells via the ADBMS6830 over SPI across 6 concurrent tasks",
         "Building the steering-wheel dashboard for the 2027 FSAE competition car, from its custom PCB to C/C++ firmware and a React UI, streaming 14 cell readings, four-wheel torque, and track speed with live torque control",
@@ -215,6 +240,31 @@
       "url": "https://github.com/Tobbs2005/StonksGPT",
       "description": "Agentic trading copilot that makes stock trading approachable through voice-driven LLM tool execution.",
       "tags": ["Python", "React", "Node.js", "Gemini API", "Alpaca API", "MCP"],
+      "caseStudy": {
+        "title": "Keeping an LLM honest around real trades",
+        "sections": [
+          {
+            "heading": "The idea",
+            "body": "StonksGPT is a hackathon project I built with three teammates: an AI copilot that lets beginners place stock trades by voice or text. The catch is obvious. If a language model is anywhere near an order button, it can't be allowed to improvise."
+          },
+          {
+            "heading": "My part",
+            "body": "I built the React and TypeScript interface, the WebSocket bridge to ElevenLabs for voice, and the orchestration layer that connects Gemini to the trading tools over MCP. I also added fallback across OpenAI, Anthropic, and Gemini, and kept session history in localStorage to keep token costs down."
+          },
+          {
+            "heading": "Guardrails",
+            "body": "The model never writes raw API calls. It picks from a fixed set of typed tools, and every trade is checked against a schema (symbol, quantity, order type) before anything executes. Symbols get normalized in TypeScript first, and the user sees an audit trail of what the model did in real time."
+          },
+          {
+            "heading": "The bug that taught me the most",
+            "body": "Trades started hanging or coming back with a generic server error. Instead of guessing, I built a one-button test UI that fired a single hardcoded trade straight at the MCP server. That trade went through, which cleared the server and pointed at the real problem: the way Gemini formatted parameters didn't match the MCP schema."
+          },
+          {
+            "heading": "Takeaway",
+            "body": "Treat the model as the least trustworthy part of the system and put structure around it. When something breaks, shrink the problem until only one piece can be at fault."
+          }
+        ]
+      },
       "details": [
         "Built an agentic trading copilot where users speak to an LLM that calls typed tools to place schema-validated trades, track portfolios, and pull market news, with audit trails constraining hallucinations across 50+ trades"
       ]

@@ -7,6 +7,7 @@ import profilePhoto from '../assets/akrisht_professional.jpg';
 import Typewriter from './Typewriter';
 import useHint, { triggerHints } from '../hooks/useHint';
 import { Lightbox, PHOTOS } from './Gallery';
+import CaseStudy from './CaseStudy';
 
 // How many gallery photos the professional view previews (the viewer can
 // still step through all of them).
@@ -48,6 +49,8 @@ export default function ProfessionalView() {
   const [open, setOpen] = useState(false);
   const [flippedId, setFlippedId] = useState(null);
   const [photoIndex, setPhotoIndex] = useState(null);
+  const [studyItem, setStudyItem] = useState(null);
+  const closeStudy = useCallback(() => setStudyItem(null), []);
   const closePhoto = useCallback(() => setPhotoIndex(null), []);
   const stepPhoto = useCallback((d) => setPhotoIndex((i) => (i + d + PHOTOS.length) % PHOTOS.length), []);
   const [showLogoHint, dismissLogoHint] = useHint();
@@ -260,6 +263,15 @@ export default function ProfessionalView() {
                     {!isPlaceholder(item.description) && (
                       <p className="mt-3 text-[#B8C4D4] text-sm leading-relaxed">{item.description}</p>
                     )}
+                    {item.caseStudy && (
+                      <button
+                        type="button"
+                        onClick={(e) => { e.stopPropagation(); setStudyItem(item); }}
+                        className="mt-auto pt-4 self-start inline-flex items-center gap-1.5 text-sm font-medium text-[#60A5FA] hover:text-[#93C5FD] transition-colors"
+                      >
+                        Read the write-up <span aria-hidden="true">→</span>
+                      </button>
+                    )}
                   </FadeUpCard>
                 ))}
               </div>
@@ -358,6 +370,15 @@ export default function ProfessionalView() {
                               </li>
                             ))}
                           </ul>
+                          {item.caseStudy && (
+                            <button
+                        type="button"
+                        onClick={(e) => { e.stopPropagation(); setStudyItem(item); }}
+                        className="mt-auto pt-3 self-start inline-flex items-center gap-1.5 text-sm font-medium text-[#60A5FA] hover:text-[#93C5FD] transition-colors"
+                      >
+                        Read the write-up <span aria-hidden="true">→</span>
+                      </button>
+                          )}
                         </div>
                       </div>
                     </FadeUpCard>
@@ -399,6 +420,7 @@ export default function ProfessionalView() {
         </div>
       )}
       {photoIndex !== null && <Lightbox index={photoIndex} onClose={closePhoto} onStep={stepPhoto} />}
+      {studyItem && <CaseStudy item={studyItem} onClose={closeStudy} />}
     </>
   );
 }
