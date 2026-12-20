@@ -61,36 +61,10 @@
       "honors": []
     },
     {
-      "id": "bu",
-      "school": "Boston University",
-      "degree": "B.S. Computer Engineering",
-      "dates": "Sep 2024 - May 2025",
-      "detail": "College of Engineering · transferred to Columbia after freshman year",
-      "honors": ["Dean's List", "GPA: 3.96/4.00", "Distinguished Summer Research Fellowship (top 1%)"]
-    },
-    {
-      "id": "bu-clubs",
-      "parent": "bu",
-      "school": "Clubs & Activities",
-      "degree": "BU Rocket Propulsion Group · BU Mars Rover Club · Engineers Without Borders · Bulletproof Funk (breakdancing team)",
-      "dates": "",
-      "detail": "",
-      "honors": []
-    },
-    {
       "id": "coursework",
       "parent": "columbia",
       "school": "Relevant Coursework",
       "degree": "Data Structures in Java · Databases · Advanced Software Engineering · Artificial Intelligence · UI Design · Computer Networks (Spring 2027) · Embedded Systems (Spring 2027)",
-      "dates": "",
-      "detail": "",
-      "honors": []
-    },
-    {
-      "id": "coursework-bu",
-      "parent": "bu",
-      "school": "Relevant Coursework",
-      "degree": "Programming in Python · Linear Algebra · Multivariable Calculus · Electric Circuits",
       "dates": "",
       "detail": "",
       "honors": []
@@ -365,70 +339,6 @@
       "details": [
         "Analyzed 114K songs across 114 genres using linear regression and K-means clustering",
         "Found instrumentalness to be the strongest single predictor (r = -0.095), and that the high-energy cluster produces 60% of top-1% hits despite lower average popularity"
-      ]
-    },
-    {
-      "id": "burpg",
-      "type": ["experience"],
-      "featured": false,
-      "org": "BU Rocket Propulsion Group",
-      "role": "Avionics Team",
-      "name": "Ground Support Dashboard",
-      "dates": "Sep 2024 - Aug 2025",
-      "url": "https://burpg.org/",
-      "description": "Real-time ground support equipment dashboard for static-fire testing.",
-      "tags": ["Python", "Flask", "WebSocket"],
-      "details": [
-        "Designed a Flask ground support dashboard for rocket engine testing, streaming 20+ sensor and actuator channels at 20 Hz over WebSockets and marking any channel silent for 5s as disconnected instead of showing stale readings",
-        "Sent a heartbeat to 4 firmware controllers every 2.5s so they could detect a lost connection and automatically shut off valves and ignition without operator input"
-      ]
-    },
-    {
-      "id": "mars-rover",
-      "type": ["experience", "project"],
-      "featured": false,
-      "org": "BU Mars Rover Club",
-      "role": "Software Team",
-      "name": "Object Detection Pipeline",
-      "dates": "Sep 2024 - Dec 2025",
-      "url": "https://www.instagram.com/bumarsrover/",
-      "description": "Computer vision pipeline for real-time object detection under rover hardware constraints.",
-      "tags": ["Python", "OpenCV", "YOLOv8"],
-      "details": [
-        "Built a Python computer vision pipeline using YOLOv8 and OpenCV, creating and classifying a custom dataset from scratch to reach 85% real-time detection accuracy",
-        "Refined bounding boxes and optimized inference via quantization for resource-limited rover hardware"
-      ]
-    },
-    {
-      "id": "ewb",
-      "type": ["experience"],
-      "featured": false,
-      "org": "Engineers Without Borders",
-      "role": "Fundraising Lead",
-      "name": "Kenya Borehole Project",
-      "dates": "Sep 2024 - Jun 2025",
-      "url": "https://ewbbu.org/",
-      "description": "Fundraising and outreach for a clean water borehole project in Kenya.",
-      "tags": ["Nonprofit", "Outreach"],
-      "details": [
-        "Raised $4,000+ through public events for the Kenya borehole project",
-        "Led workshops and STEM outreach to engage students in science and engineering"
-      ]
-    },
-    {
-      "id": "hts-pcb",
-      "type": ["project"],
-      "featured": false,
-      "org": null,
-      "role": null,
-      "name": "HTS Wire Harness PCB",
-      "dates": "2024",
-      "url": null,
-      "description": "Custom PCB for a horizontal test stand, taken from schematic through fabrication.",
-      "tags": ["Altium", "PCB Layout", "Hardware"],
-      "details": [
-        "Created a full Altium schematic through Gerber output with custom footprints and DRC compliance",
-        "Coordinated fabrication and achieved first-pass success with zero defects"
       ]
     }
   ],
