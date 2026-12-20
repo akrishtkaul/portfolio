@@ -49,7 +49,7 @@ To add photos: `npm run photos -- <path>`. It resizes, strips all metadata (GPS 
 
 ## Open ideas / possible next steps
 
-- **Glug App Store link:** Glug (Beli-style iOS wine app, launched Dec 2026, 200+ users) has no `url` yet. It wasn't findable on the App Store by search; get the link from the owner (Share → Copy Link in the App Store app) and set `items[glug].url`.
+- **Glug link:** `items[glug].url` is the website, https://www.glug-wine.com/ (set Dec 20, 2026). No App Store link yet.
 - **Project links:** FitBro, StonksGPT (`Tobbs2005/StonksGPT`, a teammate's repo), Add Up Cafe, and What Makes Songs Pop link to GitHub. WasteWise and Glug repos are private (don't link). Minishell and Tire Model Surrogate have no repo on GitHub yet.
 - **WasteWise** has no result/metric yet, so it was un-featured and moved below the other projects. FitBro and StonksGPT are the featured projects. WasteWise and FitBro were finished in Aug 2026.
 - **Minishell date** is a guess ("2026").

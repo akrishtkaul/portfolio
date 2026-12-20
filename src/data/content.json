@@ -143,7 +143,7 @@
       "role": "Founding Engineer",
       "name": "Wine Discovery iOS App",
       "dates": "Sep 2026 - Present",
-      "url": null,
+      "url": "https://www.glug-wine.com/",
       "description": "Beli-style social wine app for iOS, launched in December 2026 and now at 200+ users.",
       "tags": ["React Native", "iOS", "TypeScript", "PostgreSQL", "Supabase"],
       "details": [
