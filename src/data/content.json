@@ -24,8 +24,7 @@
       "Has a strong interest in AI and machine learning, and enjoys exploring new technologies and frameworks."
     ],
     "currentlyWorkingOn": [
-      "Designing the hardware for the FSAE car's dashboard, with a focus on a clean UI.",
-      "Scoping the next phase of WasteWise and researching disposal-rule sourcing."
+      "Designing the hardware for the FSAE car's dashboard, with a focus on a clean UI."
     ],
     "contact": {
       "email": "akrishtkaul@gmail.com",
@@ -196,12 +195,12 @@
       "org": null,
       "role": null,
       "name": "WasteWise",
-      "dates": "Jun 2026 - Present",
+      "dates": "Jun 2026 - Aug 2026",
       "url": null,
       "description": "Mobile app helping Town of Hempstead residents navigate area-specific rules for disposing of electronics, furniture, and bulk waste items.",
       "tags": ["React Native", "Expo", "FastAPI", "Supabase", "Python"],
       "details": [
-        "Building a mobile app that helps Town of Hempstead residents determine how to properly dispose of different waste types (electronics, furniture, bulk items) based on area-specific rules, letting users look up disposal guidelines, book pickups, and manage requests in one localized place"
+        "Built a mobile app that helps Town of Hempstead residents determine how to properly dispose of different waste types (electronics, furniture, bulk items) based on area-specific rules, letting users look up disposal guidelines, book pickups, and manage requests in one localized place"
       ]
     },
     {
@@ -212,7 +211,7 @@
       "org": null,
       "role": null,
       "name": "FitBro",
-      "dates": "Apr 2026 - Present",
+      "dates": "Apr 2026 - Aug 2026",
       "url": null,
       "description": "Full-stack AI fitness trainer with RAG-based chat that retrieves workout history to deliver personalized advice.",
       "tags": ["React", "FastAPI", "MongoDB Atlas", "OpenAI API"],
