@@ -364,3 +364,18 @@ body {
 .desk-icon:focus-visible {
   outline: 1px solid #60A5FA;
 }
+
+/* pixel-desk: boot progress bar segments light up with a quick pop */
+@keyframes bootSegOn {
+  from { transform: scaleY(0.4); filter: brightness(1.6); }
+  to { transform: scaleY(1); filter: brightness(1); }
+}
+.boot-seg.is-on {
+  box-shadow: 0 0 6px rgba(96, 165, 250, 0.45);
+  animation: bootSegOn 140ms steps(3) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .boot-seg.is-on {
+    animation: none;
+  }
+}
