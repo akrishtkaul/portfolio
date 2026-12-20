@@ -5,6 +5,7 @@ import profilePhoto from '../assets/akrisht_professional.jpg';
 import Assistant from './Assistant';
 import Gallery from './Gallery';
 import EducationScrapbook from './EducationScrapbook';
+import ExperienceGraph from './ExperienceGraph';
 import CaseStudy from './CaseStudy';
 import { FaChevronDown, FaEnvelope, FaExternalLinkAlt, FaGithub, FaLinkedin, FaMapMarkerAlt } from 'react-icons/fa';
 
@@ -122,13 +123,6 @@ function pressable(onPress, expanded) {
 
 const LABEL = { fontSize: 9, color: '#67788F', letterSpacing: '0.12em', textTransform: 'uppercase' };
 
-// Small status pill for current / upcoming roles.
-function statusOf(dates) {
-  if (!dates || isPlaceholder(dates)) return null;
-  if (/present/i.test(dates)) return 'now';
-  return null;
-}
-
 function CardLink({ url }) {
   if (!url) return null;
   return (
@@ -235,69 +229,12 @@ function WorkView({ items }) {
   );
 }
 
-function ExperienceView({ items }) {
-  const exp = items.filter((i) => i.type.includes('experience'));
-  const { open, allOpen, toggle, toggleAll } = useOpenSet(exp.map((i) => i.id));
-  const [study, setStudy] = useState(null);
-
-  return (
-    <div>
-      <ListHeader label="experience" count={exp.length} allOpen={allOpen} onToggle={toggleAll} />
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
-        {exp.map((it) => {
-          const isOpen = !!open[it.id];
-          const dates = isPlaceholder(it.dates) ? null : it.dates;
-          const description = isPlaceholder(it.description) ? null : it.description;
-          const details = (it.details || []).filter((d) => !isPlaceholder(d));
-          const incoming = /incoming/i.test(it.role || '');
-          const status = incoming ? 'incoming' : statusOf(dates);
-
-          return (
-            <div key={it.id} {...pressable(() => toggle(it.id), isOpen)} className="panel-card is-clickable">
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 7 }}>
-                  <span style={{ color: '#E7EDF5', fontSize: 12.5, fontWeight: 600 }}>{it.org}</span>
-                  {status && <span className={`panel-pill${status === 'now' ? ' is-live' : ''}`}>{status}</span>}
-                </span>
-                {dates && <span style={{ flex: 'none', color: '#67788F', fontSize: 9.5 }}>{dates}</span>}
-                <CardLink url={it.url} />
-                <Chevron open={isOpen} />
-              </div>
-              <div style={{ color: '#60A5FA', fontSize: 10.5, marginTop: 3 }}>{it.role}</div>
-              {description && <p style={{ margin: '6px 0 0', color: '#96A3B6', fontSize: 10.5, lineHeight: 1.55, textWrap: 'pretty' }}>{description}</p>}
-              {isOpen && details.length > 0 && (
-                <div className="panel-reveal" style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid #171D28' }}>
-                  <Bullets items={details} />
-                  {it.caseStudy && (
-                    <button
-                      type="button"
-                      className="panel-text-btn"
-                      style={{ marginTop: 10, color: '#60A5FA', fontSize: 10.5 }}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setStudy(it);
-                      }}
-                    >
-                      read the write-up →
-                    </button>
-                  )}
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
-      {study && <CaseStudy item={study} onClose={() => setStudy(null)} />}
-    </div>
-  );
-}
-
 export default function PanelBody({ view, large }) {
   let body = null;
   if (view === 'status') body = <StatusView large={large} />;
   else if (view === 'about') body = <AboutView about={content.about} />;
   else if (view === 'work') body = <WorkView items={content.items} />;
-  else if (view === 'experience') body = <ExperienceView items={content.items} />;
+  else if (view === 'experience') body = <ExperienceGraph items={content.items} />;
   else if (view === 'education') body = <EducationScrapbook education={content.education} items={content.items} />;
   else if (view === 'gallery') body = <Gallery />;
 
