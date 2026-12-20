@@ -4,6 +4,7 @@ import { isPlaceholder } from '../utils/placeholder';
 import profilePhoto from '../assets/akrisht_professional.jpg';
 import Assistant from './Assistant';
 import Gallery from './Gallery';
+import EducationScrapbook from './EducationScrapbook';
 import CaseStudy from './CaseStudy';
 import { FaChevronDown, FaEnvelope, FaExternalLinkAlt, FaGithub, FaLinkedin, FaMapMarkerAlt } from 'react-icons/fa';
 
@@ -291,81 +292,13 @@ function ExperienceView({ items }) {
   );
 }
 
-// Each school's brand color, used as the card's accent edge and on its
-// name in EducationView.
-const SCHOOL_COLORS = {
-  columbia: '#9FC8E8', // Columbia Blue
-  bu: '#CC0000', // BU Red
-};
-
-function EducationView({ education }) {
-  const roots = education.filter((e) => !e.parent);
-  const expandable = roots.filter((e) => education.some((c) => c.parent === e.id));
-  const { open, allOpen, toggle, toggleAll } = useOpenSet(expandable.map((e) => e.id));
-
-  return (
-    <div>
-      <ListHeader label="education" count={roots.length} allOpen={allOpen} onToggle={expandable.length ? toggleAll : null} />
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
-        {roots.map((e) => {
-          const children = education.filter((c) => c.parent === e.id);
-          const hasChildren = children.length > 0;
-          const isOpen = !!open[e.id];
-          const honors = (e.honors || []).filter((h) => !isPlaceholder(h));
-          const detail = isPlaceholder(e.detail) ? null : e.detail;
-          const schoolColor = SCHOOL_COLORS[e.id] || '#E7EDF5';
-
-          return (
-            <div
-              key={e.id}
-              {...(hasChildren ? pressable(() => toggle(e.id), isOpen) : {})}
-              className={`panel-card${hasChildren ? ' is-clickable' : ''}`}
-              style={{ borderLeft: `2px solid ${schoolColor}` }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ flex: 1, minWidth: 0, color: schoolColor, fontSize: 12.5, fontWeight: 600 }}>{e.school}</span>
-                {!isPlaceholder(e.dates) && <span style={{ flex: 'none', color: '#67788F', fontSize: 9.5 }}>{e.dates}</span>}
-                {hasChildren && <Chevron open={isOpen} />}
-              </div>
-              <div style={{ color: '#E7EDF5', fontSize: 11, marginTop: 3 }}>{e.degree}</div>
-              {detail && <div style={{ color: '#67788F', fontSize: 10, marginTop: 2 }}>{detail}</div>}
-              {honors.length > 0 && (
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 8 }}>
-                  {honors.map((h) => (
-                    <span key={h} className="about-chip about-chip-accent">{h}</span>
-                  ))}
-                </div>
-              )}
-
-              {hasChildren && isOpen && (
-                <div className="panel-reveal" style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid #171D28', display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  {children.map((c) => (
-                    <div key={c.id}>
-                      <div style={{ ...LABEL, marginBottom: 6 }}>{c.school}</div>
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-                        {c.degree.split(' · ').filter(Boolean).map((x) => (
-                          <span key={x} className="about-chip">{x}</span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
 export default function PanelBody({ view, large }) {
   let body = null;
   if (view === 'status') body = <StatusView large={large} />;
   else if (view === 'about') body = <AboutView about={content.about} />;
   else if (view === 'work') body = <WorkView items={content.items} />;
   else if (view === 'experience') body = <ExperienceView items={content.items} />;
-  else if (view === 'education') body = <EducationView education={content.education} />;
+  else if (view === 'education') body = <EducationScrapbook education={content.education} items={content.items} />;
   else if (view === 'gallery') body = <Gallery />;
 
   return (

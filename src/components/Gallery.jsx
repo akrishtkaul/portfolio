@@ -28,8 +28,10 @@ export const PHOTOS = [...listed, ...unlisted].map((m) => ({
 
 const BLUE = '#60A5FA';
 
-export function Lightbox({ index, onClose, onStep }) {
-  const photo = PHOTOS[index];
+// `photos` defaults to the gallery; other panels pass their own set.
+// A photo can carry a plain `caption` instead of (or as well as) a location.
+export function Lightbox({ index, onClose, onStep, photos = PHOTOS }) {
+  const photo = photos[index];
 
   useEffect(() => {
     // Capture phase on window so Escape closes just the photo, not the
@@ -73,7 +75,7 @@ export function Lightbox({ index, onClose, onStep }) {
         <img
           key={photo.file}
           src={photo.src}
-          alt={photo.location ? `Photo taken in ${photo.location}` : 'Photo'}
+          alt={photo.caption || (photo.location ? `Photo taken in ${photo.location}` : 'Photo')}
           style={{ display: 'block', maxWidth: '100%', maxHeight: 'calc(100dvh - 150px)', objectFit: 'contain', border: '1px solid #232B3A', boxShadow: '0 20px 60px rgba(0,0,0,0.6)' }}
         />
         <figcaption style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 13, color: '#AEBBCB' }}>
@@ -83,14 +85,15 @@ export function Lightbox({ index, onClose, onStep }) {
               {photo.location}
             </span>
           )}
+          {photo.caption && <span>{photo.caption}</span>}
           {photo.date && <span style={{ color: '#67788F' }}>{photo.date}</span>}
           <span style={{ color: '#4E5C72' }}>
-            {index + 1} / {PHOTOS.length}
+            {index + 1} / {photos.length}
           </span>
         </figcaption>
       </figure>
 
-      {PHOTOS.length > 1 && (
+      {photos.length > 1 && (
         <>
           <button type="button" aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); onStep(-1); }} className={`${navBtn} gallery-nav-prev`}>
             <FaChevronLeft />

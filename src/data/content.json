@@ -49,7 +49,12 @@
       "dates": "Sep 2025 - May 2028",
       "detail": "School of Engineering and Applied Science",
       "honors": ["Dean's List", "Class of 2021 Scholarship", "GPA: 3.73/4.00"],
-      "professionalHonors": ["Dean's List", "GPA: 3.73/4.00"]
+      "professionalHonors": ["Dean's List", "GPA: 3.73/4.00"],
+      "photos": [
+        { "file": "campus-first-snow.jpg", "caption": "First snow on campus" },
+        { "file": "butler-dusk.jpg", "caption": "Butler Library at dusk" },
+        { "file": "campus-spring.jpg", "caption": "Spring on campus" }
+      ]
     },
     {
       "id": "columbia-clubs",
@@ -58,7 +63,20 @@
       "degree": "Columbia FSAE · Columbia Space Initiative · Columbia BJJ · Columbia Bach Society · Columbia Build Lab",
       "dates": "",
       "detail": "",
-      "honors": []
+      "honors": [],
+      "roles": {
+        "Columbia Space Initiative": "SUITS team",
+        "Columbia Build Lab": "first full-stack engineer · Storage Buddy"
+      },
+      "photos": {
+        "Columbia BJJ": [
+          { "file": "bjj-team.jpg", "caption": "Columbia BJJ at a Grappling Industries tournament" }
+        ],
+        "Columbia Bach Society": [
+          { "file": "bach-group.jpg", "caption": "Columbia Bach Society" },
+          { "file": "bach-ensemble.jpg", "caption": "Columbia Bach Society" }
+        ]
+      }
     },
     {
       "id": "coursework",
