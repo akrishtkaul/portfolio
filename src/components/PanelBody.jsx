@@ -3,7 +3,7 @@ import content from '../data/content.json';
 import { isPlaceholder } from '../utils/placeholder';
 import profilePhoto from '../assets/akrisht_professional.jpg';
 import Assistant from './Assistant';
-import Gallery from './Gallery';
+import Gallery, { Lightbox } from './Gallery';
 import EducationScrapbook from './EducationScrapbook';
 import ExperienceGraph from './ExperienceGraph';
 import CaseStudy from './CaseStudy';
@@ -172,11 +172,50 @@ function useOpenSet(ids) {
   return { open, allOpen, toggle, toggleAll };
 }
 
+// Project screenshots: src/photos/projects/ (full ~1600px) + thumbs/ (~720px),
+// listed per project in content.json (items[].screenshots).
+const SHOT_FULL = import.meta.glob('../photos/projects/*.jpg', { eager: true, import: 'default' });
+const SHOT_THUMBS = import.meta.glob('../photos/projects/thumbs/*.jpg', { eager: true, import: 'default' });
+function screenshotsOf(it) {
+  return (it.screenshots || [])
+    .map((m) => {
+      const src = SHOT_FULL[`../photos/projects/${m.file}`];
+      return src ? { ...m, src, thumb: SHOT_THUMBS[`../photos/projects/thumbs/${m.file}`] || src } : null;
+    })
+    .filter(Boolean);
+}
+
+function ScreenshotStrip({ shots, onOpen }) {
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(shots.length, 3)}, 1fr)`, gap: 5, marginTop: 9 }}>
+      {shots.map((s, i) => (
+        <button
+          key={s.file}
+          type="button"
+          className="gallery-tile"
+          title={s.caption || undefined}
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpen(i);
+          }}
+          style={{ display: 'block', padding: 0, aspectRatio: '16 / 9', overflow: 'hidden', border: '1px solid #1E2532', background: '#0D1220', cursor: 'zoom-in' }}
+        >
+          <img src={s.thumb} alt={s.caption || 'Screenshot'} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }} />
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function WorkView({ items }) {
   const projects = items.filter((i) => i.type.includes('project'));
-  const ordered = [...projects.filter((i) => i.featured), ...projects.filter((i) => !i.featured)];
+  // Projects with screenshots first, then ones with a link, then the rest
+  // (stable within each group, so content.json order breaks ties).
+  const rank = (i) => (screenshotsOf(i).length ? 0 : i.url ? 1 : 2);
+  const ordered = [...projects].sort((a, b) => rank(a) - rank(b));
   const { open, allOpen, toggle, toggleAll } = useOpenSet(ordered.map((i) => i.id));
   const [study, setStudy] = useState(null);
+  const [viewer, setViewer] = useState(null);
 
   return (
     <div>
@@ -184,7 +223,6 @@ function WorkView({ items }) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
         {ordered.map((it) => {
           const isOpen = !!open[it.id];
-          const dates = isPlaceholder(it.dates) ? null : it.dates;
           const description = isPlaceholder(it.description) ? null : it.description;
           const details = (it.details || []).filter((d) => !isPlaceholder(d));
 
@@ -192,11 +230,13 @@ function WorkView({ items }) {
             <div key={it.id} {...pressable(() => toggle(it.id), isOpen)} className={`panel-card is-clickable${it.featured ? ' is-featured' : ''}`}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span style={{ flex: 1, minWidth: 0, color: '#E7EDF5', fontSize: 12.5, fontWeight: 600 }}>{it.name}</span>
-                {dates && <span style={{ flex: 'none', color: '#67788F', fontSize: 9.5 }}>{dates}</span>}
                 <CardLink url={it.url} />
                 <Chevron open={isOpen} />
               </div>
               {description && <p style={{ margin: '5px 0 0', color: '#96A3B6', fontSize: 10.5, lineHeight: 1.55, textWrap: 'pretty' }}>{description}</p>}
+              {screenshotsOf(it).length > 0 && (
+                <ScreenshotStrip shots={screenshotsOf(it)} onOpen={(i) => setViewer({ photos: screenshotsOf(it), index: i })} />
+              )}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 8 }}>
                 {it.tags.map((t) => (
                   <span key={t} className="about-chip">{t}</span>
@@ -225,6 +265,14 @@ function WorkView({ items }) {
         })}
       </div>
       {study && <CaseStudy item={study} onClose={() => setStudy(null)} />}
+      {viewer && (
+        <Lightbox
+          photos={viewer.photos}
+          index={viewer.index}
+          onClose={() => setViewer(null)}
+          onStep={(d) => setViewer((v) => ({ ...v, index: (v.index + d + v.photos.length) % v.photos.length }))}
+        />
+      )}
     </div>
   );
 }

@@ -206,6 +206,11 @@
     },
     {
       "id": "fitbro",
+      "screenshots": [
+        { "file": "fitbro-history.jpg", "caption": "FitBro · workout history" },
+        { "file": "fitbro-ai-trainer.jpg", "caption": "FitBro · AI trainer chat" },
+        { "file": "fitbro-profile.jpg", "caption": "FitBro · profile" }
+      ],
       "type": ["project"],
       "featured": true,
       "professional": true,
