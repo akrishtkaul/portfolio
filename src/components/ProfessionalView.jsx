@@ -1,11 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { FaGithub, FaLinkedin, FaEnvelope, FaArrowLeft, FaLightbulb } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaEnvelope, FaArrowLeft, FaLightbulb, FaMapMarkerAlt } from 'react-icons/fa';
 import content from '../data/content.json';
 import { isPlaceholder } from '../utils/placeholder';
 import logo from '../assets/ak-logo.png';
-import profilePhoto from '../assets/akrisht_profile.jpg';
+import profilePhoto from '../assets/akrisht_professional.jpg';
 import Typewriter from './Typewriter';
 import useHint, { triggerHints } from '../hooks/useHint';
+import { Lightbox, PHOTOS } from './Gallery';
+
+// How many gallery photos the professional view previews (the viewer can
+// still step through all of them).
+const PHOTO_STRIP_COUNT = 5;
 
 function FadeUpCard({ children, delay = 0, className = '', style = {}, ...props }) {
   const ref = useRef(null);
@@ -42,6 +47,9 @@ function FadeUpCard({ children, delay = 0, className = '', style = {}, ...props 
 export default function ProfessionalView() {
   const [open, setOpen] = useState(false);
   const [flippedId, setFlippedId] = useState(null);
+  const [photoIndex, setPhotoIndex] = useState(null);
+  const closePhoto = useCallback(() => setPhotoIndex(null), []);
+  const stepPhoto = useCallback((d) => setPhotoIndex((i) => (i + d + PHOTOS.length) % PHOTOS.length), []);
   const [showLogoHint, dismissLogoHint] = useHint();
   const { about } = content;
   const firstName = about.name.split(' ')[0];
@@ -103,7 +111,7 @@ export default function ProfessionalView() {
         type="button"
         onClick={handleOpen}
         aria-label="Open recruiter-friendly view"
-        className="hidden min-[901px]:block fixed top-6 left-6 z-[150] w-32 h-32 rounded-full overflow-hidden border-2 border-transparent hover:border-[#F0854A] hover:scale-105 transition-all duration-200 shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
+        className="hidden min-[901px]:block fixed top-6 left-6 z-[150] w-32 h-32 rounded-full overflow-hidden border-2 border-transparent hover:border-[#60A5FA] hover:scale-105 transition-all duration-200 shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
       >
         <img src={logo} alt="Akrisht Kaul logo" className="w-full h-full object-cover" />
       </button>
@@ -127,7 +135,7 @@ export default function ProfessionalView() {
             animation: 'hintPop 220ms ease-out forwards',
           }}
         >
-          <FaLightbulb className="flex-none mt-0.5" style={{ color: '#F2B94A' }} />
+          <FaLightbulb className="flex-none mt-0.5" style={{ color: '#60A5FA' }} />
           <span>click the logo for the professional view</span>
         </div>
       )}
@@ -140,7 +148,7 @@ export default function ProfessionalView() {
         type="button"
         onClick={handleOpen}
         aria-label="Open recruiter-friendly view"
-        className="block min-[901px]:hidden fixed z-[150] rounded-lg border border-[#1E2532] bg-[#0B0F1B] text-[#8A99AE] hover:text-[#F0854A] hover:border-[#2A3242] transition-colors text-[9px] leading-tight text-center"
+        className="block min-[901px]:hidden fixed z-[150] rounded-lg border border-[#1E2532] bg-[#0B0F1B] text-[#8A99AE] hover:text-[#60A5FA] hover:border-[#2A3242] transition-colors text-[9px] leading-tight text-center"
         style={{ bottom: 10, left: 8, width: 62, padding: '6px 2px' }}
       >
         resume<br />view
@@ -161,7 +169,7 @@ export default function ProfessionalView() {
             type="button"
             onClick={handleClose}
             aria-label="Back to desk"
-            className="fixed top-5 right-5 z-[210] flex items-center gap-2 h-10 px-4 rounded-full border border-[#1E2532] bg-[#0B0F1B] text-[#8A99AE] hover:text-[#F0854A] hover:border-[#2A3242] transition-colors text-sm font-medium"
+            className="fixed top-5 right-5 z-[210] flex items-center gap-2 h-10 px-4 rounded-full border border-[#1E2532] bg-[#0B0F1B] text-[#8A99AE] hover:text-[#60A5FA] hover:border-[#2A3242] transition-colors text-sm font-medium"
           >
             <FaArrowLeft className="text-xs" />
             Back to desk
@@ -183,7 +191,7 @@ export default function ProfessionalView() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"
-                    className="w-11 h-11 rounded-full border border-[#232B3A] bg-[#0B0F1B] text-[#8A99AE] hover:text-[#F0854A] hover:border-[#2A3242] flex items-center justify-center transition-colors"
+                    className="w-11 h-11 rounded-full border border-[#232B3A] bg-[#0B0F1B] text-[#8A99AE] hover:text-[#60A5FA] hover:border-[#2A3242] flex items-center justify-center transition-colors"
                   >
                     <FaGithub className="text-lg" />
                   </a>
@@ -192,14 +200,14 @@ export default function ProfessionalView() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    className="w-11 h-11 rounded-full border border-[#232B3A] bg-[#0B0F1B] text-[#8A99AE] hover:text-[#F0854A] hover:border-[#2A3242] flex items-center justify-center transition-colors"
+                    className="w-11 h-11 rounded-full border border-[#232B3A] bg-[#0B0F1B] text-[#8A99AE] hover:text-[#60A5FA] hover:border-[#2A3242] flex items-center justify-center transition-colors"
                   >
                     <FaLinkedin className="text-lg" />
                   </a>
                   <a
                     href={`mailto:${about.contact.email}`}
                     aria-label="Email"
-                    className="w-11 h-11 rounded-full border border-[#232B3A] bg-[#0B0F1B] text-[#8A99AE] hover:text-[#F0854A] hover:border-[#2A3242] flex items-center justify-center transition-colors"
+                    className="w-11 h-11 rounded-full border border-[#232B3A] bg-[#0B0F1B] text-[#8A99AE] hover:text-[#60A5FA] hover:border-[#2A3242] flex items-center justify-center transition-colors"
                   >
                     <FaEnvelope className="text-lg" />
                   </a>
@@ -209,11 +217,11 @@ export default function ProfessionalView() {
               <div className="space-y-5">
                 <div>
                   <h1 className="text-4xl md:text-5xl font-bold text-[#E7EDF5]">
-                    Hey, I&apos;m <span className="text-[#F0854A]">{firstName}</span>
+                    Hey, I&apos;m <span className="text-[#60A5FA]">{firstName}</span>
                   </h1>
                   {taglineWords.length > 0 && (
                     <div className="h-8 mt-2">
-                      <Typewriter words={taglineWords} className="text-xl md:text-2xl font-bold text-[#F0854A]" />
+                      <Typewriter words={taglineWords} className="text-xl md:text-2xl font-bold text-[#60A5FA]" />
                     </div>
                   )}
                 </div>
@@ -233,7 +241,7 @@ export default function ProfessionalView() {
                       <span className="text-[#B8C4D4]">{education.degree}</span>
                       <span className="text-[#67788F] text-sm md:text-base">{education.dates}</span>
                       {(education.professionalHonors ?? education.honors)?.length > 0 && (
-                        <span className="text-[#F2B94A] font-medium">{(education.professionalHonors ?? education.honors).join(' · ')}</span>
+                        <span className="text-[#60A5FA] font-medium">{(education.professionalHonors ?? education.honors).join(' · ')}</span>
                       )}
                     </div>
                   </div>
@@ -247,7 +255,7 @@ export default function ProfessionalView() {
                 {experienceItems.map((item, idx) => (
                   <FadeUpCard key={item.id} delay={idx * 70} className="flex flex-col h-full rounded-2xl border border-[#232B3A] bg-[#0B0F1B] p-5">
                     <h3 className="text-lg font-semibold text-[#E7EDF5]">{item.org}</h3>
-                    <p className="text-[#F0854A] font-medium text-sm mt-0.5">{item.role}</p>
+                    <p className="text-[#60A5FA] font-medium text-sm mt-0.5">{item.role}</p>
                     {!isPlaceholder(item.dates) && <p className="text-[#67788F] text-xs mt-1">{item.dates}</p>}
                     {!isPlaceholder(item.description) && (
                       <p className="mt-3 text-[#B8C4D4] text-sm leading-relaxed">{item.description}</p>
@@ -265,7 +273,7 @@ export default function ProfessionalView() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub profile"
-                  className="text-[#67788F] hover:text-[#F0854A] transition-colors"
+                  className="text-[#67788F] hover:text-[#60A5FA] transition-colors"
                 >
                   <FaGithub className="text-2xl" />
                 </a>
@@ -308,7 +316,7 @@ export default function ProfessionalView() {
                             {item.tags.map((tag) => (
                               <span
                                 key={tag}
-                                className="px-2.5 py-1 text-xs font-medium rounded-full bg-[#0D1220] text-[#F0854A] border border-[#232B3A]"
+                                className="px-2.5 py-1 text-xs font-medium rounded-full bg-[#0D1220] text-[#60A5FA] border border-[#232B3A]"
                               >
                                 {tag}
                               </span>
@@ -330,7 +338,7 @@ export default function ProfessionalView() {
                           <ul className="space-y-2">
                             {details.map((d, i) => (
                               <li key={i} className="flex gap-2 text-sm text-[#96A3B6] leading-relaxed">
-                                {details.length > 1 && <span className="text-[#F0854A] mt-1 flex-shrink-0">•</span>}
+                                {details.length > 1 && <span className="text-[#60A5FA] mt-1 flex-shrink-0">•</span>}
                                 <span>{d}</span>
                               </li>
                             ))}
@@ -342,9 +350,40 @@ export default function ProfessionalView() {
                 })}
               </div>
             </div>
+
+            {PHOTOS.length > 0 && (
+              <div className="mt-16">
+                <div className="flex items-baseline gap-3 mb-6">
+                  <h2 className="text-2xl font-bold text-[#E7EDF5]">Photos</h2>
+                  <span className="text-[#67788F] text-sm">from my travels</span>
+                </div>
+                <div className="grid grid-cols-3 md:grid-cols-5 gap-3">
+                  {PHOTOS.slice(0, PHOTO_STRIP_COUNT).map((p, idx) => (
+                    <FadeUpCard key={p.file} delay={idx * 60}>
+                      <button
+                        type="button"
+                        onClick={() => setPhotoIndex(idx)}
+                        className="gallery-tile group relative block w-full overflow-hidden rounded-xl border border-[#232B3A] bg-[#0B0F1B] cursor-zoom-in"
+                        style={{ aspectRatio: '3 / 4', padding: 0 }}
+                        title={p.location || undefined}
+                      >
+                        <img src={p.thumb} alt={p.location ? `Photo taken in ${p.location}` : 'Photo'} loading="lazy" className="w-full h-full object-cover block" />
+                        {p.location && (
+                          <span className="gallery-tile-caption" style={{ fontSize: 11, padding: '20px 8px 7px' }}>
+                            <FaMapMarkerAlt style={{ color: '#60A5FA', flex: 'none' }} />
+                            <span className="truncate">{p.location}</span>
+                          </span>
+                        )}
+                      </button>
+                    </FadeUpCard>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}
+      {photoIndex !== null && <Lightbox index={photoIndex} onClose={closePhoto} onStep={stepPhoto} />}
     </>
   );
 }

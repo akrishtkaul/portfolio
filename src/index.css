@@ -53,23 +53,57 @@ body {
   to { opacity: 1; }
 }
 
-/* pixel-desk: distant plane crossing the morning scene's center window pane.
-   --fly-start/--fly-end (native-scale px, set inline by MorningPlane.jsx)
-   keep the travel bounds derived from the scene's own coordinate space. */
-@keyframes morningPlaneFly {
-  from { left: var(--fly-start); }
-  to { left: var(--fly-end); }
-}
-
 /* pixel-desk: logo/expand discovery hints popping in near the button they point at */
 @keyframes hintPop {
   from { opacity: 0; transform: scale(0.92) translateY(-4px); }
   to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
+/* pixel-desk: desktop app icons. Hover lifts the sprite with a soft
+   glow; the open app keeps the glow plus a small dock-style bar under its
+   label. Steps easing keeps the motion feeling pixel-snapped. */
+.desk-icon-img {
+  transition: transform 140ms steps(2), filter 140ms ease-out;
+}
+.desk-icon-label {
+  position: relative;
+  transition: color 140ms ease-out;
+}
+.desk-icon-label::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  background: #C6D0DD;
+  transform: translateX(-50%);
+  transition: width 160ms steps(4);
+}
+.desk-icon:hover .desk-icon-img {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 0 5px rgba(231, 237, 245, 0.35));
+}
+.desk-icon:hover .desk-icon-label {
+  color: #E7EDF5 !important;
+}
+.desk-icon:hover .desk-icon-label::after {
+  width: 8px;
+}
+.desk-icon.is-active .desk-icon-img {
+  filter: drop-shadow(0 0 6px rgba(231, 237, 245, 0.45));
+}
+.desk-icon.is-active .desk-icon-label::after {
+  width: 16px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .morning-plane-flight {
-    display: none;
+  .desk-icon-img,
+  .desk-icon-label::after {
+    transition: none;
+  }
+  .desk-icon:hover .desk-icon-img {
+    transform: none;
   }
 
   /* pixel-desk: show boot lines immediately instead of staggered fade-in */
@@ -95,4 +129,238 @@ body {
   width: 0;
   height: 0;
   display: none;
+}
+/* pixel-desk: gallery tiles and lightbox */
+.gallery-tile img {
+  transition: transform 260ms ease-out, filter 260ms ease-out;
+}
+.gallery-tile:hover img {
+  transform: scale(1.05);
+  filter: brightness(1.08);
+}
+.gallery-tile:hover {
+  border-color: #2B4A75 !important;
+}
+.gallery-tile-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 6px 5px;
+  font-size: 9px;
+  color: #E7EDF5;
+  background: linear-gradient(transparent, rgba(4, 6, 12, 0.85));
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 180ms ease-out, transform 180ms ease-out;
+}
+.gallery-tile:hover .gallery-tile-caption,
+.gallery-tile:focus-visible .gallery-tile-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+@keyframes galleryFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes galleryZoomIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+.gallery-lightbox {
+  padding: 48px 72px;
+  animation: galleryFadeIn 180ms ease-out;
+}
+.gallery-nav {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.gallery-nav-prev { left: 18px; }
+.gallery-nav-next { right: 18px; }
+/* Phones: let the photo use the full width and move the arrows below it
+   so they never sit on top of the image. */
+@media (max-width: 640px) {
+  .gallery-lightbox {
+    padding: 64px 12px 84px;
+  }
+  .gallery-nav {
+    top: auto;
+    bottom: 20px;
+    transform: none;
+  }
+  .gallery-nav-prev { left: calc(50% - 56px); }
+  .gallery-nav-next { right: calc(50% - 56px); }
+}
+.gallery-lightbox-figure {
+  animation: galleryZoomIn 220ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-tile img,
+  .gallery-tile-caption {
+    transition: none;
+  }
+  .gallery-tile:hover img {
+    transform: none;
+  }
+  .gallery-lightbox,
+  .gallery-lightbox-figure {
+    animation: none;
+  }
+}
+
+/* pixel-desk: about.txt — bordered tiles and chips matching the gallery */
+.about-chip {
+  display: inline-block;
+  padding: 2px 7px;
+  font-size: 9.5px;
+  line-height: 1.5;
+  color: #B8C4D4;
+  background: #0D1220;
+  border: 1px solid #1E2532;
+  transition: border-color 160ms ease-out, color 160ms ease-out;
+}
+.about-chip:hover {
+  border-color: #2B4A75;
+  color: #E7EDF5;
+}
+.about-chip-accent {
+  color: #93C5FD;
+  border-color: #1F3352;
+}
+.about-link {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 0;
+  font-size: 10.5px;
+  color: #AEBBCB;
+  background: #0D1220;
+  border: 1px solid #1E2532;
+  transition: border-color 160ms ease-out, color 160ms ease-out, transform 160ms ease-out;
+}
+.about-link:hover {
+  color: #60A5FA;
+  border-color: #2B4A75;
+  transform: translateY(-1px);
+}
+.about-photo img {
+  transition: transform 260ms ease-out;
+}
+.about-photo:hover img {
+  transform: scale(1.04);
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-link,
+  .about-photo img {
+    transition: none;
+  }
+  .about-link:hover,
+  .about-photo:hover img {
+    transform: none;
+  }
+}
+
+/* pixel-desk: edu / exp / projects cards, matching about.txt + gallery */
+.panel-card {
+  padding: 10px 11px;
+  background: #0D1220;
+  border: 1px solid #1E2532;
+  transition: border-color 160ms ease-out, background 160ms ease-out;
+}
+.panel-card.is-clickable {
+  cursor: pointer;
+  user-select: none;
+}
+.panel-card.is-clickable:hover {
+  border-color: #2B4A75;
+  background: #0F1526;
+}
+.panel-card.is-featured {
+  box-shadow: inset 2px 0 0 #60A5FA;
+}
+.panel-chevron {
+  flex: none;
+  font-size: 9px;
+  color: #4E5C72;
+  transition: transform 180ms ease-out, color 160ms ease-out;
+}
+.panel-card.is-clickable:hover .panel-chevron {
+  color: #60A5FA;
+}
+.panel-card-link {
+  flex: none;
+  display: flex;
+  font-size: 9px;
+  color: #4E5C72;
+  transition: color 160ms ease-out;
+}
+.panel-card-link:hover {
+  color: #60A5FA;
+}
+.panel-pill {
+  padding: 0 5px;
+  font-size: 8.5px;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #93C5FD;
+  border: 1px solid #1F3352;
+  background: #0B1424;
+}
+.panel-pill.is-live::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin: 0 4px 1px 0;
+  border-radius: 50%;
+  background: #4ADE80;
+  vertical-align: middle;
+}
+.panel-text-btn {
+  padding: 0;
+  font-size: 9.5px;
+  color: #67788F;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 160ms ease-out;
+}
+.panel-text-btn:hover {
+  color: #60A5FA;
+}
+@keyframes panelReveal {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.panel-reveal {
+  animation: panelReveal 180ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel-reveal {
+    animation: none;
+  }
+  .panel-chevron {
+    transition: none;
+  }
+}
+
+/* pixel-desk: visible keyboard focus on desk icons and panel cards */
+.desk-icon:focus-visible,
+.panel-card:focus-visible,
+.about-link:focus-visible,
+.gallery-tile:focus-visible {
+  outline: 1px solid #60A5FA;
+  outline-offset: 2px;
+}
+.desk-icon:focus {
+  outline: none;
+}
+.desk-icon:focus-visible {
+  outline: 1px solid #60A5FA;
 }

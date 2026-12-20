@@ -1,6 +1,5 @@
 import PanelBody from './PanelBody';
 
-const ORANGE = '#F0854A';
 const MUTED = '#8A99AE';
 
 const ICONS = {
@@ -8,6 +7,7 @@ const ICONS = {
   work: '/icons/folder.png',
   experience: '/icons/briefcase.png',
   education: '/icons/graduation_cap.png',
+  gallery: '/icons/gallery.png',
 };
 
 const TITLES = {
@@ -15,6 +15,7 @@ const TITLES = {
   work: 'projects.dir',
   experience: 'experience.log',
   education: 'education.txt',
+  gallery: 'gallery/',
 };
 
 export default function DeskTop({ app, large = false, mobile = false, toggleLabel = 'expand', onOpen, onClose, onToggle, showToggle = true }) {
@@ -24,20 +25,22 @@ export default function DeskTop({ app, large = false, mobile = false, toggleLabe
         ['education', 'edu', 16, 84],
         ['experience', 'exp', 16, 154],
         ['work', 'projects', 16, 224],
+        ['gallery', 'gallery', 16, 294],
       ]
     : [
         ['about', 'about', 8, 8],
-        ['education', 'edu', 8, 72],
-        ['experience', 'exp', 8, 136],
-        ['work', 'projects', 8, 200],
+        ['education', 'edu', 8, 68],
+        ['experience', 'exp', 8, 128],
+        ['work', 'projects', 8, 188],
+        ['gallery', 'gallery', 8, 248],
       ];
 
   // Only the small embedded desktop view (not large, not mobile) keeps a
   // fixed-size status window — it's sized to fit the tiny scene rect it
   // sits in. Large (expanded) and mobile both have real room to spare, so
   // they use the same full-bleed footprint as an open app window instead.
-  const statusW = 316;
-  const statusH = 188;
+  const statusW = 400;
+  const statusH = 240;
   const useFullBoundsStatus = large || mobile;
   // Keep the icon column clear of the app window so icons stay visible and
   // clickable (to switch apps or close the active one) while a window is open.
@@ -54,26 +57,34 @@ export default function DeskTop({ app, large = false, mobile = false, toggleLabe
           <div
             key={id}
             onClick={() => (on ? onClose() : onOpen(id))}
+            role="button"
+            tabIndex={0}
+            aria-label={on ? `close ${label}` : `open ${label}`}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                if (on) onClose();
+                else onOpen(id);
+              }
+            }}
             title={on ? `${label} (click to close)` : label}
-            className="hover:border-[#2A3242] transition-colors"
+            className={`desk-icon${on ? ' is-active' : ''}`}
             style={{
               position: 'absolute',
               left,
               top,
               width: 62,
-              padding: '6px 0 5px 0',
+              padding: '6px 0 7px 0',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               gap: 4,
               cursor: 'pointer',
               userSelect: 'none',
-              border: `1px solid ${on ? '#2A3242' : 'transparent'}`,
-              background: on ? '#0D1220' : 'transparent',
             }}
           >
-            <img src={ICONS[id]} alt="" style={{ width: 32, height: 32, imageRendering: 'pixelated', display: 'block' }} />
-            <span style={{ fontSize: 10, color: on ? ORANGE : MUTED, letterSpacing: '0.02em' }}>{label}</span>
+            <img className="desk-icon-img" src={ICONS[id]} alt="" style={{ width: 32, height: 32, imageRendering: 'pixelated', display: 'block' }} />
+            <span className="desk-icon-label" style={{ fontSize: 10, color: on ? '#E7EDF5' : MUTED, letterSpacing: '0.02em' }}>{label}</span>
           </div>
         );
       })}
@@ -82,7 +93,7 @@ export default function DeskTop({ app, large = false, mobile = false, toggleLabe
         <div
           onClick={onToggle}
           title={toggleLabel}
-          className="hover:text-[#F0854A] hover:border-[#2A3242] transition-colors"
+          className="hover:text-[#60A5FA] hover:border-[#2A3242] transition-colors"
           style={{ position: 'absolute', top: 10, right: 12, display: 'flex', alignItems: 'center', gap: 5, padding: '4px 7px', cursor: 'pointer', userSelect: 'none', border: '1px solid #1E2532', color: '#6D7D95', fontSize: 10 }}
         >
           <div style={{ width: 12, height: 10, border: '2px solid currentColor', display: 'flex', alignItems: 'flex-end', justifyContent: 'flex-end' }}>
@@ -127,7 +138,7 @@ export default function DeskTop({ app, large = false, mobile = false, toggleLabe
         }
       >
         <div style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 6, height: 18, padding: '0 7px', borderBottom: '1px solid #171C28', background: '#0D1220' }}>
-          <div style={{ width: 6, height: 6, background: '#F0854A' }} />
+          <div style={{ width: 6, height: 6, background: '#60A5FA' }} />
           <span style={{ flex: 1, fontSize: 10, color: '#8A99AE' }}>personal-assistant</span>
           <span style={{ fontSize: 10, color: '#4E5C72' }}>live</span>
         </div>
@@ -144,7 +155,7 @@ export default function DeskTop({ app, large = false, mobile = false, toggleLabe
             <div
               onClick={onClose}
               title="close"
-              className="hover:text-[#F0854A] hover:border-[#3A2A22] transition-colors"
+              className="hover:text-[#60A5FA] hover:border-[#2B4A75] transition-colors"
               style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 16, height: 14, cursor: 'pointer', userSelect: 'none', color: '#8A99AE', fontSize: 12, border: '1px solid #1E2532' }}
             >
               x

@@ -1,36 +1,38 @@
 import { useCallback, useEffect, useState } from 'react';
-import { FaSun, FaCloudSun, FaLightbulb } from 'react-icons/fa';
+import { FaSun, FaCloudSun, FaMoon, FaLightbulb, FaCamera } from 'react-icons/fa';
 import DeskTop from './DeskTop';
 import LoadingScreen from './LoadingScreen';
-import MorningPlane from './MorningPlane';
 import { AssistantProvider } from './AssistantContext';
 import useHint, { triggerHints } from '../hooks/useHint';
 
 const SCENE_WIDTH = 1440;
 const SCENE_HEIGHT = 810;
-const SCREEN_MID = 472;
+// Vertical center of the laptop screen in native scene px.
+const SCREEN_MID = 447;
 const IGNORED_KEYS = ['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Tab'];
 
+// All three scene images share one layout (1344x756 source, drawn at
+// 1440x810), so the laptop screen sits in the same spot in each. The rect
+// was measured off the images: inner screen x 425–918, y 268–566 in source
+// px, scaled by 1440/1344.
+const SCREEN_RECT = { left: 455, top: 287, width: 529, height: 320 };
+
 const SCENES = {
-  sunset: {
-    src: '/scene.png',
-    alt: 'Pixel art desk scene at sunset',
-    rect: { left: 489, top: 332, width: 460, height: 281 },
-  },
-  morning: {
-    src: '/scene-morning.png',
-    alt: 'Pixel art desk scene in the morning',
-    rect: { left: 489, top: 332, width: 460, height: 281 },
-  },
+  morning: { src: '/morning_scene_v3.png', alt: 'Pixel art desk scene in the morning', icon: FaSun },
+  evening: { src: '/evening_scene_v3.png', alt: 'Pixel art desk scene at sunset', icon: FaCloudSun },
+  night: { src: '/night_scene_v3.png', alt: 'Pixel art desk scene at night', icon: FaMoon },
 };
+const SCENE_ORDER = ['morning', 'evening', 'night'];
 const SCENE_STORAGE_KEY = 'pixel-desk-scene';
 
-// Local-clock morning window: 05:00–11:59. Everything else (noon through
-// 04:59) reads as sunset. Only used as the first-visit default — once a
-// scene is stored, toggling is a plain sunset/morning swap from then on.
+// Local-clock default: 05:00–15:59 morning, 16:00–19:59 evening, otherwise
+// night. Only used on a first visit — once a scene is stored, the toggle
+// just cycles morning → evening → night from then on.
 function pickSceneByTime() {
   const hour = new Date().getHours();
-  return hour >= 5 && hour < 12 ? 'morning' : 'sunset';
+  if (hour >= 5 && hour < 16) return 'morning';
+  if (hour >= 16 && hour < 20) return 'evening';
+  return 'night';
 }
 
 // Design size the "large" DeskTop layout (icon column, status window, app
@@ -40,6 +42,19 @@ function pickSceneByTime() {
 const EXPANDED_WIDTH = 720;
 const EXPANDED_HEIGHT = 496;
 const EXPANDED_COVERAGE = 0.85;
+
+const HINT_STYLE = {
+  maxWidth: 230,
+  padding: '13px 17px',
+  borderRadius: 12,
+  background: '#0B0F1B',
+  border: '1px solid #2A3242',
+  color: '#C6D0DD',
+  fontSize: 14,
+  lineHeight: 1.45,
+  boxShadow: '0 8px 20px rgba(0,0,0,0.4)',
+  animation: 'hintPop 220ms ease-out forwards',
+};
 
 export default function Scene() {
   const [app, setApp] = useState(null);
@@ -53,18 +68,34 @@ export default function Scene() {
   // clipped laptop-screen rect) so it isn't cut off by that rect's own
   // overflow:hidden, and reads at normal size instead of the scene's scale.
   const canShowExpandHint = showExpandHint && entered && !expanded && !mobile;
+  // Second tip, shown alongside the expand one; clicking it opens the gallery.
+  const [showGalleryHint, dismissGalleryHint] = useHint();
+  const canShowGalleryHint = showGalleryHint && entered && !expanded && !mobile;
   // First visit (nothing stored yet) picks from the local clock, evaluated
   // once on mount — never polled, so the scene won't swap under someone
   // mid-visit. Any later toggle overwrites this with an explicit choice
   // that just persists as-is from then on.
   const [sceneKey, setSceneKey] = useState(() => {
     const stored = localStorage.getItem(SCENE_STORAGE_KEY);
-    return stored === 'sunset' || stored === 'morning' ? stored : pickSceneByTime();
+    if (stored === 'sunset') return 'evening'; // key from the old two-scene version
+    return SCENES[stored] ? stored : pickSceneByTime();
   });
 
   useEffect(() => {
     localStorage.setItem(SCENE_STORAGE_KEY, sceneKey);
   }, [sceneKey]);
+
+  // Warm the cache with the other two scenes after first paint so the
+  // morning/evening/night toggle swaps instantly instead of loading.
+  useEffect(() => {
+    const t = setTimeout(() => {
+      Object.values(SCENES).forEach(({ src }) => {
+        const img = new Image();
+        img.src = src;
+      });
+    }, 1500);
+    return () => clearTimeout(t);
+  }, []);
 
   const handleEnter = useCallback(() => {
     setEntered(true);
@@ -148,6 +179,8 @@ export default function Scene() {
   const expandedScale = Math.min((EXPANDED_COVERAGE * vw) / EXPANDED_WIDTH, (EXPANDED_COVERAGE * vh) / EXPANDED_HEIGHT);
 
   const scene = SCENES[sceneKey];
+  const nextSceneKey = SCENE_ORDER[(SCENE_ORDER.indexOf(sceneKey) + 1) % SCENE_ORDER.length];
+  const SceneIcon = scene.icon;
 
   const deskTop = (onExpandOrCollapse, label, largeMode, onOpen = setApp, showToggle = true) => (
     <DeskTop app={app} large={largeMode} mobile={mobile} toggleLabel={label} onOpen={onOpen} onClose={() => setApp(null)} onToggle={onExpandOrCollapse} showToggle={showToggle} />
@@ -166,18 +199,16 @@ export default function Scene() {
       >
         {!mobile && (
           <div style={{ position: 'absolute', top, left, width: SCENE_WIDTH, height: SCENE_HEIGHT, transform: `scale(${scale})`, transformOrigin: 'top left' }}>
-            <img src={scene.src} alt={scene.alt} style={{ display: 'block', width: SCENE_WIDTH, height: SCENE_HEIGHT, imageRendering: 'pixelated' }} />
-
-            {sceneKey === 'morning' && <MorningPlane />}
+            <img src={scene.src} alt={scene.alt} style={{ display: 'block', width: SCENE_WIDTH, height: SCENE_HEIGHT }} />
 
             <div
               style={{
                 position: 'absolute',
-                left: scene.rect.left,
-                top: scene.rect.top,
-                width: scene.rect.width,
-                height: scene.rect.height,
-                background: 'linear-gradient(#090A16 0px, #090A16 5px, #050A11 5px, #050A11 61px, #090A16 61px)',
+                left: SCREEN_RECT.left,
+                top: SCREEN_RECT.top,
+                width: SCREEN_RECT.width,
+                height: SCREEN_RECT.height,
+                background: '#090A16',
                 overflow: 'hidden',
               }}
             >
@@ -188,35 +219,36 @@ export default function Scene() {
 
         {!mobile && (
           <button
-            onClick={() => setSceneKey((k) => (k === 'sunset' ? 'morning' : 'sunset'))}
-            className="fixed top-6 right-[84px] z-[60] w-12 h-12 flex items-center justify-center rounded-full border border-[#1E2532] bg-[#0B0F1B] text-[#8A99AE] hover:text-[#F0854A] hover:border-[#2A3242] transition-all duration-200"
-            aria-label={sceneKey === 'sunset' ? 'Switch to morning scene' : 'Switch to sunset scene'}
+            onClick={() => setSceneKey(nextSceneKey)}
+            className="fixed top-6 right-[84px] z-[60] w-12 h-12 flex items-center justify-center rounded-full border border-[#1E2532] bg-[#0B0F1B] text-[#8A99AE] hover:text-[#60A5FA] hover:border-[#2A3242] transition-all duration-200"
+            aria-label={`Switch to ${nextSceneKey} scene`}
+            title={`Switch to ${nextSceneKey} scene`}
           >
-            {sceneKey === 'sunset' ? <FaSun className="text-lg" /> : <FaCloudSun className="text-lg" />}
+            <SceneIcon className="text-lg" />
           </button>
         )}
 
-        {canShowExpandHint && (
-          <div
-            onClick={dismissExpandHint}
-            className="hint-pop fixed z-[149] cursor-pointer flex items-start gap-2.5"
-            style={{
-              bottom: 24,
-              right: 24,
-              maxWidth: 230,
-              padding: '13px 17px',
-              borderRadius: 12,
-              background: '#0B0F1B',
-              border: '1px solid #2A3242',
-              color: '#C6D0DD',
-              fontSize: 14,
-              lineHeight: 1.45,
-              boxShadow: '0 8px 20px rgba(0,0,0,0.4)',
-              animation: 'hintPop 220ms ease-out forwards',
-            }}
-          >
-            <FaLightbulb className="flex-none mt-0.5" style={{ color: '#F2B94A' }} />
-            <span>click expand on the laptop for the full view</span>
+        {(canShowExpandHint || canShowGalleryHint) && (
+          <div className="fixed z-[149] flex flex-col items-end gap-2.5" style={{ bottom: 24, right: 24 }}>
+            {canShowGalleryHint && (
+              <div
+                onClick={() => {
+                  dismissGalleryHint();
+                  setApp('gallery');
+                }}
+                className="hint-pop cursor-pointer flex items-start gap-2.5"
+                style={HINT_STYLE}
+              >
+                <FaCamera className="flex-none mt-0.5" style={{ color: '#60A5FA' }} />
+                <span>check out my gallery for photos from my travels</span>
+              </div>
+            )}
+            {canShowExpandHint && (
+              <div onClick={dismissExpandHint} className="hint-pop cursor-pointer flex items-start gap-2.5" style={HINT_STYLE}>
+                <FaLightbulb className="flex-none mt-0.5" style={{ color: '#60A5FA' }} />
+                <span>click expand on the laptop for the full view</span>
+              </div>
+            )}
           </div>
         )}
 

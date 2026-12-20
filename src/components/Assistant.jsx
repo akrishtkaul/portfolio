@@ -50,14 +50,14 @@ export default function Assistant({ large }) {
   // desktop modal (see DeskTop.jsx's useFullBoundsStatus), so let the
   // conversation use more of that room before it needs to scroll internally.
   const isMobile = window.matchMedia('(max-width: 900px)').matches;
-  const messagesMaxHeight = isMobile ? 440 : large ? 300 : 120;
+  const messagesMaxHeight = isMobile ? 440 : large ? 300 : 150;
 
   return (
     <div style={{ marginTop: 6 }}>
       {messages.length === 0 && (
         <>
           <div style={{ fontSize: 11, lineHeight: 1.45, marginBottom: 6 }}>
-            <span style={{ color: '#F0854A' }}>ak-bot &gt; </span>
+            <span style={{ color: '#60A5FA' }}>ak-bot &gt; </span>
             <span style={{ color: '#C6D0DD' }}>type a question below, or click the icons on the desk if you'd rather explore yourself.</span>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
@@ -66,7 +66,7 @@ export default function Assistant({ large }) {
                 key={s}
                 type="button"
                 onClick={() => send(s)}
-                className="hover:text-[#F0854A] hover:border-[#2A3242] transition-colors"
+                className="hover:text-[#60A5FA] hover:border-[#2A3242] transition-colors"
                 style={{ fontSize: 9, color: '#7C8CA3', border: '1px solid #1E2532', padding: '3px 7px', background: 'transparent', cursor: 'pointer' }}
               >
                 {s}
@@ -80,14 +80,14 @@ export default function Assistant({ large }) {
         <div ref={scrollRef} style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 8, maxHeight: messagesMaxHeight, overflowY: 'auto' }} data-scroll="1">
           {messages.map((m, i) => (
             <div key={i} style={{ fontSize: 11, lineHeight: 1.45 }}>
-              <span style={{ color: m.role === 'user' ? '#67788F' : '#F0854A' }}>{m.role === 'user' ? 'you > ' : 'ak-bot > '}</span>
+              <span style={{ color: m.role === 'user' ? '#67788F' : '#60A5FA' }}>{m.role === 'user' ? 'you > ' : 'ak-bot > '}</span>
               <span style={{ color: '#C6D0DD' }}>{m.content}</span>
             </div>
           ))}
           {loading && (
             <div style={{ fontSize: 11, color: '#67788F', display: 'flex', alignItems: 'center', gap: 4 }}>
               <span>ak-bot &gt; thinking</span>
-              <span style={{ width: 6, height: 11, background: '#F0854A', display: 'inline-block', animation: 'blink 1.1s step-end infinite' }} />
+              <span style={{ width: 6, height: 11, background: '#60A5FA', display: 'inline-block', animation: 'blink 1.1s step-end infinite' }} />
             </div>
           )}
           {error && <div style={{ fontSize: 11, color: '#D97757' }}>error: {error}</div>}
@@ -149,7 +149,7 @@ export default function Assistant({ large }) {
               transform: 'translateY(-50%)',
               width: cursorWidth,
               height: 11,
-              background: '#F0854A',
+              background: '#60A5FA',
               display: 'inline-block',
               animation: 'blink 1.1s step-end infinite',
               pointerEvents: 'none',

@@ -9,16 +9,19 @@
       "Musician & Breakdancer"
     ],
     "bio": [
-      "Whether it's shipping an AI agent to production, writing safety-critical firmware for a race car, or building a full-stack app from scratch, I love taking ideas from concept to reality. My work spans backend systems, full-stack development, and low-level embedded work, and I'm just as comfortable designing a PCB as I am building the UI that runs on top of it. I care about building things that hold up in the real world, and I enjoy teaching and working with others along the way."
+      "I like building things people actually use. Some days that's an AI agent running in production, some days it's firmware keeping a race car's battery pack safe, and some days it's a full-stack app built from scratch.",
+      "I'm happiest somewhere between hardware and software: I'll lay out a PCB, then turn around and build the UI that runs on it. I care a lot about stuff that holds up in the real world, and I do my best work on a team, whether that's teaching, debugging side by side, or figuring something out together."
     ],
-    "personalNote": "When I'm not coding or sketching circuits, you'll find me making music, breakdancing, or grappling with my sparring mates.",
+    "personalNote": "Outside of code, you'll find me making music, breakdancing, rolling at BJJ, hosting friends, or hunting down a new spot to eat in NYC.",
     "assistantContext": [
-      "Junior at Columbia, graduating May 2028 (spent freshman year at Boston University, then transferred to Columbia).",
-      "Collaborative and outgoing, and works well in team settings.",
-      "My favorite color is blue, and I love studying and food crawling in NYC.",
-      "Some things I like to do for fun: play guitar, play piano, sing, edit videos, breakdance, Brazilian jiu-jitsu, and host parties.",
-      "I have a strong interest in AI and machine learning, and I enjoy exploring new technologies and frameworks.",
-      "Favorite artists: Malcolm Todd, Daniel Caesar, and Bruno Mars."
+      "Junior at Columbia studying Computer Science, graduating May 2028. Spent freshman year at Boston University before transferring to Columbia.",
+      "Collaborative and outgoing, does the best work on a team, and genuinely enjoys teaching (TAs two Columbia CS courses).",
+      "Spent Summer 2026 traveling through Malaysia (Kuala Lumpur, Cameron Highlands), Taiwan (Taipei, Jiufen, Tainan), and Singapore.",
+      "Loves taking photos while traveling; some favorites are the Jewel Changi waterfall in Singapore and the lantern-lit streets of Jiufen at night. Visitors can see them in the gallery app on the laptop.",
+      "Big food person: loves food crawling around NYC and hunting down new spots to eat, and the go-to drink is iced Milo.",
+      "For fun: plays guitar and piano, sings, edits videos, breakdances, trains Brazilian jiu-jitsu, and loves hosting friends.",
+      "Favorite artists: Malcolm Todd, Daniel Caesar, and Bruno Mars. Favorite color is blue.",
+      "Has a strong interest in AI and machine learning, and enjoys exploring new technologies and frameworks."
     ],
     "currentlyWorkingOn": [
       "Designing the hardware for the FSAE car's dashboard, with a focus on a clean UI.",
@@ -270,6 +273,7 @@
       "id": "add-up-cafe",
       "type": ["project"],
       "featured": false,
+      "professional": true,
       "org": null,
       "role": null,
       "name": "Add Up Cafe",
@@ -286,6 +290,7 @@
       "id": "tire-model-surrogate",
       "type": ["project"],
       "featured": false,
+      "professional": true,
       "org": null,
       "role": null,
       "name": "Tire Model Surrogate",
@@ -317,7 +322,6 @@
       "id": "burpg",
       "type": ["experience"],
       "featured": false,
-      "professional": true,
       "org": "BU Rocket Propulsion Group",
       "role": "Avionics Team",
       "name": "Ground Support Dashboard",

@@ -32,8 +32,8 @@ export default function BootSequence() {
         {/* Cursor is an inline-block sibling within the same wrapping block
             (not a flex row) so it follows the last character on any wrap
             instead of sitting off to the side at the container's fixed height. */}
-        <span style={{ color: '#F0854A' }}>ready — press any key or click to continue</span>
-        <span style={{ display: 'inline-block', width: 7, height: 14, marginLeft: 6, verticalAlign: 'text-bottom', background: '#F0854A', animation: 'blink 1.1s step-end infinite' }} />
+        <span style={{ color: '#60A5FA' }}>ready — press any key or click to continue</span>
+        <span style={{ display: 'inline-block', width: 7, height: 14, marginLeft: 6, verticalAlign: 'text-bottom', background: '#60A5FA', animation: 'blink 1.1s step-end infinite' }} />
       </div>
     </div>
   );
