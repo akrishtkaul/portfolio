@@ -18,9 +18,9 @@ const IGNORED_KEYS = ['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Tab'];
 const SCREEN_RECT = { left: 455, top: 287, width: 529, height: 320 };
 
 const SCENES = {
-  morning: { src: '/morning_scene_v3.png', alt: 'Pixel art desk scene in the morning', icon: FaSun },
-  evening: { src: '/evening_scene_v3.png', alt: 'Pixel art desk scene at sunset', icon: FaCloudSun },
-  night: { src: '/night_scene_v3.png', alt: 'Pixel art desk scene at night', icon: FaMoon },
+  morning: { src: '/morning_scene_v3.webp', alt: 'Pixel art desk scene in the morning', icon: FaSun },
+  evening: { src: '/evening_scene_v3.webp', alt: 'Pixel art desk scene at sunset', icon: FaCloudSun },
+  night: { src: '/night_scene_v3.webp', alt: 'Pixel art desk scene at night', icon: FaMoon },
 };
 const SCENE_ORDER = ['morning', 'evening', 'night'];
 const SCENE_STORAGE_KEY = 'pixel-desk-scene';

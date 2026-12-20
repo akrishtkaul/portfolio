@@ -20,7 +20,7 @@ Pushing to `main` deploys. The owner usually asks to "commit and push" explicitl
 - **All site content:** `src/data/content.json`. Bio, items (experience + projects), education, skills, status bar, and the chat bot's background notes (`about.assistantContext`). Components read from it; don't hardcode content.
   - `items[].professional: true` makes an item show in the professional view. Items without it only show on the laptop.
   - `education[].professionalHonors` overrides `honors` in the professional view only (Columbia shows Dean's List + GPA there; the scholarship shows on the laptop and in the bot).
-- **Desk scene + laptop placement:** `src/components/Scene.jsx`. Three scenes (morning / evening / night) in `public/*_scene_v3.png`, 1344x756 drawn at 1440x810. `SCREEN_RECT` is the measured laptop screen; if the scene art changes, re-measure it (inner screen was x 425–918, y 268–566 in source px).
+- **Desk scene + laptop placement:** `src/components/Scene.jsx`. Three scenes (morning / evening / night) in `public/*_scene_v3.webp`, 1344x756 drawn at 1440x810. `SCREEN_RECT` is the measured laptop screen; if the scene art changes, re-measure it (inner screen was x 425–918, y 268–566 in source px).
 - **Laptop desktop (icons, windows, assistant box):** `src/components/DeskTop.jsx`
 - **Laptop panels (about, edu, exp, projects, status):** `src/components/PanelBody.jsx`
 - **Gallery app + photo viewer:** `src/components/Gallery.jsx` (exports `PHOTOS` and `Lightbox`, also used by the professional view's Photos strip)
@@ -35,7 +35,7 @@ Pushing to `main` deploys. The owner usually asks to "commit and push" explicitl
 - **Laptop body text and desk icon glow stay white/neutral**, not blue.
 - **Don't recolor art the owner provides.** Icons in `public/icons/` keep their original colors (blue person, pink folder, green briefcase, orange grad cap, purple camera). Cleaning them up (removing baked-in backgrounds, downscaling to 32x32 sprites) is fine.
 - Panels use a "card" style: bordered tiles (`.panel-card`), chips (`.about-chip`), small uppercase section labels, blue hover borders. Match it for anything new.
-- Scenes are PNG (the owner prefers PNG over WebP).
+- Scenes are WebP (`public/*_scene_v3.webp`, ~60 KB each, made with `cwebp -q 82`). `evening_scene_v3.png` is kept only as the og:image link preview, since some apps don't show WebP previews.
 - Keep changes scoped to what's asked; the owner has said "you're doing too much" when changes piled up. Ask before broad refactors.
 
 ## Gallery
