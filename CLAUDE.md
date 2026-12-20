@@ -2,6 +2,8 @@
 
 Context for future Claude sessions on Akrisht's portfolio site (akrishtkaul.com). Read this first.
 
+> **Reminder for the start of the next session:** remind the owner that they added the site's source photos to Google Drive (told Claude on Dec 20, 2026). The folder name wasn't given: ask for it, or find it with the Google Drive connector, and then record the folder name in the Photos section below.
+
 ## What this is
 
 A personal portfolio presented as a pixel-art desk: a laptop sits in front of a NYC skyline window, its screen is a small desktop with app icons, and a "professional view" (opened via the AK logo) shows a conventional recruiter page with the same content. Vite + React 19 + Tailwind v4, deployed on Vercel. `api/ask.js` is a serverless function that powers the on-screen AI chat (Claude API); it only runs under `vercel dev` or in production, not plain `npm run dev`.
@@ -22,12 +24,16 @@ Pushing to `main` deploys. The owner usually asks to "commit and push" explicitl
   - `education[].professionalHonors` overrides `honors` in the professional view only (Columbia shows Dean's List + GPA there; the scholarship shows on the laptop and in the bot).
 - **Desk scene + laptop placement:** `src/components/Scene.jsx`. Three scenes (morning / evening / night) in `public/*_scene_v3.webp`, 1344x756 drawn at 1440x810. `SCREEN_RECT` is the measured laptop screen; if the scene art changes, re-measure it (inner screen was x 425–918, y 268–566 in source px).
 - **Laptop desktop (icons, windows, assistant box):** `src/components/DeskTop.jsx`
-- **Laptop panels (about, edu, exp, projects, status):** `src/components/PanelBody.jsx`
+- **Laptop panels:** `src/components/PanelBody.jsx` routes each panel. Each laptop panel has its own look; the professional view keeps the plain version of everything.
+  - **About** (in PanelBody): headshot with a pulsing status dot, static roles line from `about.taglineWords` (no typewriter here; the professional view has it, and the owner doesn't want it twice), `about.quickFacts` line, contact links, bio, `about.hobbies` chips ("off the clock"), skills as one tabbed "stack" card. The owner removed a "currently" card; `about.currentlyWorkingOn` now only feeds the chat bot.
+  - **Education:** `src/components/EducationScrapbook.jsx`, a scrapbook page: taped polaroids, honor stamps, sticky notes for Columbia roles (items whose `org` contains the school name), club polaroids/tags, classes on a notebook page. Handwriting font (Caveat) is used only here. Club photos and labels come from the clubs entry in `education` (`photos` keyed by club name, `roles` for labels like "SUITS team"). Everything is centered.
+  - **Experience:** `src/components/ExperienceGraph.jsx`, drawn as `git log --graph`: main trunk, one branch per role (forks at start, merges back at end), `HEAD -> main` at today, future roles as dashed `tag: next` commits. Dates are parsed from `items[].dates`. Click a commit for its "diff" (description as a `#` line, bullets as `+` lines, tags, link, write-up). Keep rows compact: the owner pushed back on scrolling.
+  - **Projects** (in PanelBody): plain cards, no dates; ordered by has screenshots, then has a link, then the rest. `items[].screenshots` shows up to 3 thumbnails ("+N" on the third) that open in the photo viewer. The owner rejected bigger concepts (app launcher, case files) as overdoing it.
 - **Write-ups (case studies):** an item's optional `caseStudy` ({ title, sections: [{ heading, body }] }) in content.json shows a "read the write-up" button on the laptop card (when expanded) and in the professional view; rendered by `src/components/CaseStudy.jsx`. Written: FSAE BMS, StonksGPT. Only use facts the owner confirmed (open questions: what the 500 ms timeout triggers and how it relates to 10 ms contactor response; StonksGPT trade count and who built the MCP server).
-- **Gallery app + photo viewer:** `src/components/Gallery.jsx` (exports `PHOTOS` and `Lightbox`, also used by the professional view's Photos strip)
+- **Gallery app + photo viewer:** `src/components/Gallery.jsx` (exports `PHOTOS` and `Lightbox`, also used by the professional view's Photos strip). `Lightbox` takes an optional `photos` set (each with `src`, optional `caption`/`location`/`date`), so Education and Projects reuse it.
 - **Professional view:** `src/components/ProfessionalView.jsx`
 - **Chat bot:** `src/components/Assistant.jsx` (UI) and `api/ask.js` (prompt built from content.json, including each item's role)
-- **Styles / animations:** `src/index.css` (desk icons, panel cards, chips, gallery, hints)
+- **Styles / animations:** `src/index.css` (desk icons, panel cards, chips, gallery, hints; `.sb-*` scrapbook, `.xp-*` git graph, `.about-*` about panel)
 - **Loading screen:** `src/components/BootSequence.jsx` (pixel progress bar + a random 7 of 12 personal boot messages) and `LoadingScreen.jsx`
 - **Analytics:** Vercel Analytics, mounted in `src/main.jsx` (`@vercel/analytics`); must be enabled in the Vercel project dashboard
 - **Tips that pop up:** `src/hooks/useHint.js` + Scene.jsx (expand tip, gallery tip) and ProfessionalView.jsx (logo tip)
@@ -41,9 +47,19 @@ Pushing to `main` deploys. The owner usually asks to "commit and push" explicitl
 - Scenes are WebP (`public/*_scene_v3.webp`, ~60 KB each, made with `cwebp -q 82`). `evening_scene_v3.png` is kept only as the og:image link preview, since some apps don't show WebP previews.
 - Keep changes scoped to what's asked; the owner has said "you're doing too much" when changes piled up. Ask before broad refactors.
 
-## Gallery
+## Photos
 
-Photos are in `src/photos/portfolio/` (full size, ~1600px) with copies in `thumbs/` (~720px). `photos.json` controls order and captions (`location`, `date`). Order is by aesthetics, not date: Singapore (Jewel Changi), Jiufen at night (red lanterns), Morningside Heights first.
+Three photo folders, each with full size (~1600px) and `thumbs/` (~720px), all metadata stripped (GPS etc.) via a BMP round trip with `sips`:
+
+- `src/photos/portfolio/`: the Gallery app (see below). Photos app album "portfolio".
+- `src/photos/columbia/`: Education scrapbook (campus, BJJ, Bach Society). Photos app album "columbia". Captions in content.json `education[].photos`.
+- `src/photos/projects/`: project screenshots (FitBro, StonksGPT so far). Photos app album "projects". Listed per project in `items[].screenshots`.
+
+To pull from a Photos album: export it with `osascript` (Photos `export ... with using originals`) to the scratchpad, look at each image, then convert with `sips` (BMP round trip, then JPEG at 1600 / 720). This terminal can't read ~/Desktop (macOS privacy), so screenshots saved there must go through Photos or be moved. The owner has added the source photos to Google Drive (folder name not recorded yet); the Drive connector can search and download them. The originals are also in the Photos app; the processed copies are in git.
+
+### Gallery
+
+Gallery photos are in `src/photos/portfolio/` (full size, ~1600px) with copies in `thumbs/` (~720px). `photos.json` controls order and captions (`location`, `date`). Order is by aesthetics, not date: Singapore (Jewel Changi), Jiufen at night (red lanterns), Morningside Heights first.
 
 To add photos: `npm run photos -- <path>`. It resizes, strips all metadata (GPS etc.) via a BMP round trip, makes thumbnails, and appends entries with `location: null`. Then fill in captions and reorder in `photos.json`. Use city/landmark-level captions only, never exact coordinates. The original album is "portfolio" in the macOS Photos app.
 
@@ -53,7 +69,10 @@ To add photos: `npm run photos -- <path>`. It resizes, strips all metadata (GPS 
 - **Project links:** FitBro, StonksGPT (`Tobbs2005/StonksGPT`, a teammate's repo), Add Up Cafe, and What Makes Songs Pop link to GitHub. WasteWise and Glug repos are private (don't link). Minishell and Tire Model Surrogate have no repo on GitHub yet.
 - **WasteWise** has no result/metric yet, so it was un-featured and moved below the other projects. FitBro and StonksGPT are the featured projects. WasteWise and FitBro were finished in Aug 2026.
 - **Minishell date** is a guess ("2026").
-- **Mobile:** layout changes this session (5 icons, card panels, photo viewer arrows below the photo on phones) haven't been checked on a real phone.
+- **Mobile:** layout changes (5 icons, card panels, photo viewer arrows below the photo on phones, scrapbook, git graph) haven't been checked on a real phone.
+- **More project screenshots:** owner plans to add more (Glug, WasteWise, Add Up Cafe) to the "projects" album. Photos of the owner at the gallery spots should go in the Gallery, not About.
+- **Storage Buddy:** card title stays "Full Stack Intern" (confirmed); the Build Lab club tag says "first full-stack engineer · Storage Buddy" on purpose.
+- **Branch `og-2025`** (local only, not pushed): the first version of the site from Aug 17, 2025 (commit `030d198`), kept to compare progress.
 
 ## Session history (Dec 19–20, 2026)
 
@@ -64,3 +83,4 @@ To add photos: `npm run photos -- <path>`. It resizes, strips all metadata (GPS 
 - Replaced scenes with three new ones (morning / evening / night), re-fit the laptop screen, replaced desk icons, added the gallery app + photo viewer + professional-view Photos strip, switched accent from orange to blue, redesigned about / edu / exp / projects panels as cards, added keyboard support (Tab + Enter/Space) to icons and cards, added a "check out my gallery" tip.
 - Professional view: new headshot (`src/assets/akrisht_professional.jpg`, also used on the laptop), added Add Up Cafe + Tire Model Surrogate, removed BU Rocket Propulsion.
 - Later the same day: WebP scenes, pixel progress-bar loading screen, GitHub links on projects (also shown on professional-view project cards), Vercel Analytics, README refresh.
+- Dec 20, evening: fixed the LinkedIn link (`/in/akrishtkaul/`), linked Glug's website, removed Boston University and BU-era items from the site (owner's call: keep the story on Columbia; BU stays on the résumé/LinkedIn, and the chat bot's notes still mention the transfer). Redesigned Education (scrapbook), Experience (git graph), Projects (screenshots, new order, no dates), and About (status dot, roles line, quick facts, hobbies, tabbed stack).
