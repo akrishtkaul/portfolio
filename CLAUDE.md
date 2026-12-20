@@ -27,6 +27,8 @@ Pushing to `main` deploys. The owner usually asks to "commit and push" explicitl
 - **Professional view:** `src/components/ProfessionalView.jsx`
 - **Chat bot:** `src/components/Assistant.jsx` (UI) and `api/ask.js` (prompt built from content.json, including each item's role)
 - **Styles / animations:** `src/index.css` (desk icons, panel cards, chips, gallery, hints)
+- **Loading screen:** `src/components/BootSequence.jsx` (pixel progress bar + a random 7 of 12 personal boot messages) and `LoadingScreen.jsx`
+- **Analytics:** Vercel Analytics, mounted in `src/main.jsx` (`@vercel/analytics`); must be enabled in the Vercel project dashboard
 - **Tips that pop up:** `src/hooks/useHint.js` + Scene.jsx (expand tip, gallery tip) and ProfessionalView.jsx (logo tip)
 
 ## Design rules (from the owner)
@@ -47,10 +49,9 @@ To add photos: `npm run photos -- <path>`. It resizes, strips all metadata (GPS 
 ## Open ideas / possible next steps
 
 - **Glug App Store link:** Glug (Beli-style iOS wine app, launched Dec 2026, 200+ users) has no `url` yet. It wasn't findable on the App Store by search; get the link from the owner (Share → Copy Link in the App Store app) and set `items[glug].url`.
-- **Project links:** FitBro, StonksGPT, WasteWise, Minishell, Add Up Cafe, Tire Model Surrogate have `url: null`. Cards already show a link icon when a url exists.
-- **WasteWise** has no result/metric yet; add one when the owner has it.
+- **Project links:** FitBro, StonksGPT (`Tobbs2005/StonksGPT`, a teammate's repo), Add Up Cafe, and What Makes Songs Pop link to GitHub. WasteWise and Glug repos are private (don't link). Minishell and Tire Model Surrogate have no repo on GitHub yet.
+- **WasteWise** has no result/metric yet, so it was un-featured and moved below the other projects. FitBro and StonksGPT are the featured projects. WasteWise and FitBro were finished in Aug 2026.
 - **Minishell date** is a guess ("2026").
-- **README.md is out of date:** it still describes two scenes, the plane animation, and four icons.
 - **Mobile:** layout changes this session (5 icons, card panels, photo viewer arrows below the photo on phones) haven't been checked on a real phone.
 
 ## Session history (Dec 19–20, 2026)
@@ -61,3 +62,4 @@ To add photos: `npm run photos -- <path>`. It resizes, strips all metadata (GPS 
 - Updated the GitHub profile README (separate repo `akrishtkaul/akrishtkaul`).
 - Replaced scenes with three new ones (morning / evening / night), re-fit the laptop screen, replaced desk icons, added the gallery app + photo viewer + professional-view Photos strip, switched accent from orange to blue, redesigned about / edu / exp / projects panels as cards, added keyboard support (Tab + Enter/Space) to icons and cards, added a "check out my gallery" tip.
 - Professional view: new headshot (`src/assets/akrisht_professional.jpg`, also used on the laptop), added Add Up Cafe + Tire Model Surrogate, removed BU Rocket Propulsion.
+- Later the same day: WebP scenes, pixel progress-bar loading screen, GitHub links on projects (also shown on professional-view project cards), Vercel Analytics, README refresh.

@@ -188,22 +188,6 @@
       ]
     },
     {
-      "id": "wastewise",
-      "type": ["project"],
-      "featured": true,
-      "professional": true,
-      "org": null,
-      "role": null,
-      "name": "WasteWise",
-      "dates": "Jun 2026 - Aug 2026",
-      "url": null,
-      "description": "Mobile app helping Town of Hempstead residents navigate area-specific rules for disposing of electronics, furniture, and bulk waste items.",
-      "tags": ["React Native", "Expo", "FastAPI", "Supabase", "Python"],
-      "details": [
-        "Built a mobile app that helps Town of Hempstead residents determine how to properly dispose of different waste types (electronics, furniture, bulk items) based on area-specific rules, letting users look up disposal guidelines, book pickups, and manage requests in one localized place"
-      ]
-    },
-    {
       "id": "fitbro",
       "type": ["project"],
       "featured": true,
@@ -212,7 +196,7 @@
       "role": null,
       "name": "FitBro",
       "dates": "Apr 2026 - Aug 2026",
-      "url": null,
+      "url": "https://github.com/akrishtkaul/fitbro",
       "description": "Full-stack AI fitness trainer with RAG-based chat that retrieves workout history to deliver personalized advice.",
       "tags": ["React", "FastAPI", "MongoDB Atlas", "OpenAI API"],
       "details": [
@@ -222,13 +206,13 @@
     {
       "id": "stonksgpt",
       "type": ["project"],
-      "featured": false,
+      "featured": true,
       "professional": true,
       "org": null,
       "role": null,
       "name": "StonksGPT",
       "dates": "Feb 2026",
-      "url": null,
+      "url": "https://github.com/Tobbs2005/StonksGPT",
       "description": "Agentic trading copilot that makes stock trading approachable through voice-driven LLM tool execution.",
       "tags": ["Python", "React", "Node.js", "Gemini API", "Alpaca API", "MCP"],
       "details": [
@@ -249,6 +233,22 @@
       "tags": ["C", "Linux", "Bash"],
       "details": [
         "Built a mini Unix shell in C with a working-directory-aware prompt, built-in cd and exit, fork/exec command execution, safe SIGINT handling, and parent-child process synchronization"
+      ]
+    },
+    {
+      "id": "wastewise",
+      "type": ["project"],
+      "featured": false,
+      "professional": true,
+      "org": null,
+      "role": null,
+      "name": "WasteWise",
+      "dates": "Jun 2026 - Aug 2026",
+      "url": null,
+      "description": "Mobile app helping Town of Hempstead residents navigate area-specific rules for disposing of electronics, furniture, and bulk waste items.",
+      "tags": ["React Native", "Expo", "FastAPI", "Supabase", "Python"],
+      "details": [
+        "Built a mobile app that helps Town of Hempstead residents determine how to properly dispose of different waste types (electronics, furniture, bulk items) based on area-specific rules, letting users look up disposal guidelines, book pickups, and manage requests in one localized place"
       ]
     },
     {
@@ -277,7 +277,7 @@
       "role": null,
       "name": "Add Up Cafe",
       "dates": "Dec 2025 - Jan 2026",
-      "url": null,
+      "url": "https://github.com/akrishtkaul/addup_cafe",
       "description": "Restaurant-simulation app that teaches special-education students to add prices and buy food, with role-based flows and assignment tracking.",
       "tags": ["Next.js", "TypeScript", "Tailwind", "shadcn/ui", "Firebase", "Vercel"],
       "details": [
@@ -309,7 +309,7 @@
       "role": null,
       "name": "What Makes Songs Pop",
       "dates": "Apr 2026",
-      "url": null,
+      "url": "https://github.com/akrishtkaul/what-makes-songs-pop",
       "description": "Statistical analysis of 114K songs to identify the drivers of music popularity.",
       "tags": ["Python", "pandas", "SQLite3", "scikit-learn"],
       "details": [

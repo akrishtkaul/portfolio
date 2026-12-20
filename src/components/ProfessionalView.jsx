@@ -307,7 +307,22 @@ export default function ProfessionalView() {
                           className="absolute inset-0 rounded-2xl border border-[#232B3A] bg-[#0B0F1B] p-5 flex flex-col"
                           style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
                         >
-                          <h3 className="text-lg font-semibold text-[#E7EDF5]">{item.name}</h3>
+                          <div className="flex items-start justify-between gap-3">
+                            <h3 className="text-lg font-semibold text-[#E7EDF5]">{item.name}</h3>
+                            {item.url && (
+                              <a
+                                href={item.url}
+                                target="_blank"
+                                rel="noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                aria-label={`${item.name} on GitHub`}
+                                title="View code"
+                                className="flex-none mt-0.5 text-[#67788F] hover:text-[#60A5FA] transition-colors"
+                              >
+                                <FaGithub className="text-lg" />
+                              </a>
+                            )}
+                          </div>
                           {dates && <p className="text-[#67788F] text-xs mt-1">{dates}</p>}
                           {description && (
                             <p className="mt-3 text-[#B8C4D4] text-sm leading-relaxed flex-grow">{description}</p>
