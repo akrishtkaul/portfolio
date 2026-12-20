@@ -505,3 +505,12 @@ body {
 .xp-link:hover { color: #60A5FA; }
 @keyframes xpIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .xp-row { animation: none; } }
+
+/* ---------- About panel: status dot, stack tabs ---------- */
+@keyframes aboutPulse { 0% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.55); } 70% { box-shadow: 0 0 0 6px rgba(96, 165, 250, 0); } 100% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0); } }
+.about-tabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid #1E2532; }
+.about-tab { padding: 4px 8px 5px; margin-bottom: -1px; font: inherit; font-size: 10px; color: #67788F; background: none; border: 1px solid transparent; border-bottom: none; cursor: pointer; transition: color 140ms ease-out; }
+.about-tab:hover { color: #C6D0DD; }
+.about-tab.is-active { color: #60A5FA; background: #0B0F1B; border-color: #1E2532; }
+.about-photo-dot { position: absolute; right: -4px; bottom: -4px; width: 12px; height: 12px; border-radius: 50%; background: #60A5FA; border: 2px solid #0B0F1B; animation: aboutPulse 2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .about-photo-dot { animation: none; } }

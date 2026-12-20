@@ -30,8 +30,10 @@ function StatusView({ large }) {
 
 function AboutView({ about }) {
   const bioParas = (about.bio || []).filter((p) => !isPlaceholder(p));
-  const personalNote = isPlaceholder(about.personalNote) ? null : about.personalNote;
-  const roles = (about.taglineWords || []).filter((w) => !isPlaceholder(w));
+  const hobbies = (about.hobbies || []).filter((h) => !isPlaceholder(h));
+  const [stackTab, setStackTab] = useState(0);
+  const roles = (about.taglineWords || []).filter((w) => !isPlaceholder(w)).map((w) => w.toLowerCase());
+  const facts = (about.quickFacts || []).filter((f) => !isPlaceholder(f));
 
   const contacts = [
     { key: 'email', icon: <FaEnvelope style={{ flex: 'none' }} />, label: 'email', href: `mailto:${about.contact.email}` },
@@ -44,26 +46,41 @@ function AboutView({ about }) {
     .filter((row) => row.items.length);
 
   const sectionLabel = { fontSize: 9, color: '#67788F', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 6 };
+  const activeStack = skillRows[Math.min(stackTab, skillRows.length - 1)];
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <div style={{ display: 'flex', gap: 14, alignItems: 'stretch' }}>
-        <div className="about-photo" style={{ width: 96, flex: 'none', aspectRatio: '1 / 1', overflow: 'hidden', border: '1px solid #1E2532', background: '#0D1220' }}>
-          <img src={profilePhoto} alt={about.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-        </div>
-        <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 6 }}>
-          <div style={{ fontWeight: 600, fontSize: 20, color: '#E7EDF5', lineHeight: 1.1 }}>{about.name}</div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 10.5, color: '#8A99AE' }}>
-            <FaMapMarkerAlt style={{ color: '#60A5FA', flex: 'none' }} />
-            {about.location}
+      <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+        <div style={{ position: 'relative', width: 92, flex: 'none' }}>
+          <div className="about-photo" style={{ aspectRatio: '1 / 1', overflow: 'hidden', border: '1px solid #2B4A75', background: '#0D1220' }}>
+            <img src={profilePhoto} alt={about.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
           </div>
+          <span className="about-photo-dot" title="online" aria-hidden="true" />
+        </div>
+        <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
+          <div style={{ fontWeight: 700, fontSize: 21, color: '#E7EDF5', lineHeight: 1.1, letterSpacing: '-0.01em' }}>{about.name}</div>
           {roles.length > 0 && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 2 }}>
-              {roles.map((r) => (
-                <span key={r} className="about-chip about-chip-accent">{r}</span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', columnGap: 7, rowGap: 1, fontSize: 11, color: '#60A5FA', lineHeight: 1.45 }}>
+              {roles.map((r, i) => (
+                <span key={r} style={{ display: 'inline-flex', gap: 7 }}>
+                  {i > 0 && <span style={{ color: '#2E4466' }}>·</span>}
+                  {r}
+                </span>
               ))}
             </div>
           )}
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 8, rowGap: 2, fontSize: 10, color: '#8A99AE' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              <FaMapMarkerAlt style={{ color: '#60A5FA', flex: 'none' }} />
+              {about.location}
+            </span>
+            {facts.map((f) => (
+              <span key={f} style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                <span style={{ color: '#2E3A4F' }}>·</span>
+                {f}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -80,23 +97,41 @@ function AboutView({ about }) {
         {bioParas.map((p, i) => (
           <p key={i} style={{ margin: 0, color: i === 0 ? '#D5DDE8' : '#AEBBCB', fontSize: 11.5, lineHeight: 1.7, textWrap: 'pretty' }}>{p}</p>
         ))}
-        {personalNote && (
-          <p style={{ margin: 0, paddingLeft: 10, borderLeft: '2px solid #2B4A75', color: '#8A99AE', fontSize: 11, lineHeight: 1.65, textWrap: 'pretty', fontStyle: 'italic' }}>{personalNote}</p>
-        )}
       </div>
 
-      {skillRows.length > 0 && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, paddingTop: 12, borderTop: '1px solid #171D28' }}>
-          {skillRows.map((row) => (
-            <div key={row.label}>
-              <div style={sectionLabel}>{row.label}</div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-                {row.items.map((it) => (
-                  <span key={it} className="about-chip">{it}</span>
-                ))}
-              </div>
-            </div>
-          ))}
+      {hobbies.length > 0 && (
+        <div>
+          <div style={sectionLabel}>off the clock</div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+            {hobbies.map((h) => (
+              <span key={h} className="about-chip">{h}</span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {activeStack && (
+        <div className="panel-card">
+          <div style={{ ...sectionLabel, marginBottom: 8 }}>stack</div>
+          <div className="about-tabs" role="tablist">
+            {skillRows.map((row, i) => (
+              <button
+                key={row.label}
+                type="button"
+                role="tab"
+                aria-selected={row === activeStack}
+                className={`about-tab${row === activeStack ? ' is-active' : ''}`}
+                onClick={() => setStackTab(i)}
+              >
+                {row.label}
+              </button>
+            ))}
+          </div>
+          <div key={activeStack.label} className="panel-reveal" style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 9 }}>
+            {activeStack.items.map((it) => (
+              <span key={it} className="about-chip">{it}</span>
+            ))}
+          </div>
         </div>
       )}
     </div>
@@ -185,10 +220,14 @@ function screenshotsOf(it) {
     .filter(Boolean);
 }
 
+// Shows up to three thumbnails; the third says "+N" when there are more.
+// Every screenshot is still reachable in the viewer.
 function ScreenshotStrip({ shots, onOpen }) {
+  const shown = shots.slice(0, 3);
+  const extra = shots.length - shown.length;
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(shots.length, 3)}, 1fr)`, gap: 5, marginTop: 9 }}>
-      {shots.map((s, i) => (
+    <div style={{ display: 'grid', gridTemplateColumns: `repeat(${shown.length}, 1fr)`, gap: 5, marginTop: 9 }}>
+      {shown.map((s, i) => (
         <button
           key={s.file}
           type="button"
@@ -198,9 +237,14 @@ function ScreenshotStrip({ shots, onOpen }) {
             e.stopPropagation();
             onOpen(i);
           }}
-          style={{ display: 'block', padding: 0, aspectRatio: '16 / 9', overflow: 'hidden', border: '1px solid #1E2532', background: '#0D1220', cursor: 'zoom-in' }}
+          style={{ position: 'relative', display: 'block', padding: 0, aspectRatio: '16 / 9', overflow: 'hidden', border: '1px solid #1E2532', background: '#0D1220', cursor: 'zoom-in' }}
         >
           <img src={s.thumb} alt={s.caption || 'Screenshot'} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }} />
+          {extra > 0 && i === shown.length - 1 && (
+            <span style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(4, 6, 12, 0.62)', color: '#E7EDF5', fontSize: 13, fontWeight: 600 }}>
+              +{extra}
+            </span>
+          )}
         </button>
       ))}
     </div>

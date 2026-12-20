@@ -13,6 +13,8 @@
       "I'm happiest somewhere between hardware and software: I'll lay out a PCB, then turn around and build the UI that runs on it. I care a lot about stuff that holds up in the real world, and I do my best work on a team, whether that's teaching, debugging side by side, or figuring something out together."
     ],
     "personalNote": "Outside of code, you'll find me making music, breakdancing, rolling at BJJ, hosting friends, or hunting down a new spot to eat in NYC.",
+    "quickFacts": ["Columbia CS '28"],
+    "hobbies": ["making music", "breakdancing", "BJJ", "hosting friends", "finding new NYC food spots"],
     "assistantContext": [
       "Junior at Columbia studying Computer Science, graduating May 2028. Spent freshman year at Boston University before transferring to Columbia.",
       "Collaborative and outgoing, does the best work on a team, and genuinely enjoys teaching (TAs two Columbia CS courses).",
@@ -227,6 +229,13 @@
     },
     {
       "id": "stonksgpt",
+      "screenshots": [
+        { "file": "stonksgpt-chat.jpg", "caption": "StonksGPT · trading chat with live portfolio" },
+        { "file": "stonksgpt-assets.jpg", "caption": "StonksGPT · assets and allocation" },
+        { "file": "stonksgpt-news.jpg", "caption": "StonksGPT · market news and watchlist" },
+        { "file": "stonksgpt-orders.jpg", "caption": "StonksGPT · open orders" },
+        { "file": "stonksgpt-welcome.jpg", "caption": "StonksGPT · sessions" }
+      ],
       "type": ["project"],
       "featured": true,
       "professional": true,
