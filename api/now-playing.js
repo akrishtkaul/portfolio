@@ -61,16 +61,18 @@ export default async function handler(req, res) {
     const now = await fetch(`${API}/currently-playing`, { headers });
     if (now.status === 200) {
       const data = await now.json();
-      if (data.is_playing && data.currently_playing_type === 'track' && data.item?.type === 'track') {
-        res.setHeader('Cache-Control', 's-maxage=20, stale-while-revalidate=40');
-        res.status(200).json(shape(data.item, true));
+      if (data.currently_playing_type === 'track' && data.item?.type === 'track') {
+        // Paused counts as "last played": recently-played only updates after
+        // a song finishes, so it would lag behind a song you just paused.
+        res.setHeader('Cache-Control', 's-maxage=5, stale-while-revalidate=5');
+        res.status(200).json(shape(data.item, !!data.is_playing));
         return;
       }
     }
 
     const recent = await fetch(`${API}/recently-played?limit=1`, { headers });
     const track = recent.ok ? (await recent.json()).items?.[0]?.track : null;
-    res.setHeader('Cache-Control', 's-maxage=20, stale-while-revalidate=40');
+    res.setHeader('Cache-Control', 's-maxage=5, stale-while-revalidate=5');
     res.status(200).json(track ? shape(track, false) : { playing: false, title: null });
   } catch {
     res.status(502).json({ error: 'Spotify is unavailable right now.' });

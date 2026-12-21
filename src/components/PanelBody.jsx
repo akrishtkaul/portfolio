@@ -62,7 +62,7 @@ function AboutView({ about }) {
             </div>
             <span className="about-photo-dot" title="online" aria-hidden="true" />
           </div>
-          <div style={{ flex: '0 1 auto', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
+          <div style={{ flex: '1 1 auto', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
             <div style={{ fontWeight: 700, fontSize: 21, color: '#E7EDF5', lineHeight: 1.1, letterSpacing: '-0.01em' }}>{about.name}</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2, marginTop: 2, fontSize: 10.5, color: '#8A99AE' }}>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
@@ -76,12 +76,12 @@ function AboutView({ about }) {
                 </span>
               ))}
             </div>
-            {/* Handles: compact buttons, left-aligned under the name. */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginTop: 4 }}>
+            {/* Handles: one row, never wraps; labels hide when there's no room (index.css). */}
+            <div className="about-handles">
               {contacts.map(({ key, icon, label, href }) => (
-                <a key={key} href={href} target="_blank" rel="noreferrer" className="about-link" style={{ flex: 'none', padding: '3px 7px', gap: 5, fontSize: 10.5 }}>
+                <a key={key} href={href} target="_blank" rel="noreferrer" className="about-link about-handle" aria-label={label} title={label}>
                   {icon}
-                  <span>{label}</span>
+                  <span className="about-handle-label">{label}</span>
                 </a>
               ))}
             </div>

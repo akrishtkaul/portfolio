@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { FaSpotify } from 'react-icons/fa';
 
 // What the owner is listening to on Spotify (api/now-playing.js), shown in
-// the About header. Polls every 30s while visible. Renders nothing if the
+// the About header. Polls every 10s while visible. Renders nothing if the
 // API isn't reachable (plain `npm run dev`) or not configured, so it never
 // leaves an empty box.
-const POLL_MS = 30_000;
+const POLL_MS = 10_000;
 
 export default function NowPlaying() {
   const [track, setTrack] = useState(null);
