@@ -14,7 +14,7 @@ const TITLES = {
   about: 'about.txt',
   work: 'projects/',
   experience: 'experience.log',
-  education: 'education.txt',
+  education: 'columbia.zip',
   gallery: 'gallery/',
 };
 
