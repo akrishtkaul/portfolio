@@ -61,7 +61,7 @@ function FadeUpCard({ children, delay = 0, className = '', style = {}, ...props 
 
 export default function ProfessionalView() {
   const [open, setOpen] = useState(false);
-  const [flippedId, setFlippedId] = useState(null);
+  const [openId, setOpenId] = useState(null);
   const [photoIndex, setPhotoIndex] = useState(null);
   const [studyItem, setStudyItem] = useState(null);
   const [shotViewer, setShotViewer] = useState(null);
@@ -99,7 +99,7 @@ export default function ProfessionalView() {
 
   const handleClose = () => {
     setOpen(false);
-    setFlippedId(null);
+    setOpenId(null);
     // Nudges visitors toward the other discovery affordance (expand) now
     // that they're back on the desk scene. Only fires the first time either
     // overlay closes, not every time.
@@ -233,6 +233,34 @@ export default function ProfessionalView() {
                     <FaEnvelope className="text-lg" />
                   </a>
                 </div>
+
+                {/* A little window into the pixel desk: the site's other half. */}
+                <button
+                  type="button"
+                  onClick={handleClose}
+                  className="group mt-6 block w-full overflow-hidden rounded-xl border border-[#232B3A] bg-[#0B0F1B] text-left transition-colors hover:border-[#2B4A75]"
+                  aria-label="Explore the pixel desk version of this site"
+                >
+                  <div className="flex items-center gap-1.5 border-b border-[#1A2130] px-3 py-2">
+                    <span className="h-2 w-2 rounded-full bg-[#2E3A4F]" />
+                    <span className="h-2 w-2 rounded-full bg-[#2E3A4F]" />
+                    <span className="h-2 w-2 rounded-full bg-[#2E3A4F]" />
+                    <span className="ml-2 font-mono text-[11px] text-[#67788F]">akrisht.desk</span>
+                  </div>
+                  <div className="overflow-hidden" style={{ aspectRatio: '16 / 7' }}>
+                    <img
+                      src="/evening_scene_v3.webp"
+                      alt=""
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.06]"
+                      style={{ objectPosition: '50% 52%', imageRendering: 'pixelated' }}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between px-3.5 py-2.5 text-sm">
+                    <span className="text-[#C6D0DD]">Explore the desk version</span>
+                    <span className="text-[#60A5FA] transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+                  </div>
+                </button>
               </div>
 
               <div className="space-y-5">
@@ -401,7 +429,7 @@ export default function ProfessionalView() {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 {otherProjects.map((item, idx) => {
-                  const isFlipped = flippedId === item.id;
+                  const isOpen = openId === item.id;
                   const dates = isPlaceholder(item.dates) ? null : item.dates;
                   const description = isPlaceholder(item.description) ? null : item.description;
                   const details = (item.details || []).filter((d) => !isPlaceholder(d));
@@ -410,84 +438,62 @@ export default function ProfessionalView() {
                     <FadeUpCard
                       key={item.id}
                       delay={idx * 70}
-                      onClick={() => setFlippedId(isFlipped ? null : item.id)}
-                      className="h-72 cursor-pointer"
-                      style={{ perspective: 1000 }}
+                      className="flex flex-col rounded-2xl border border-[#232B3A] bg-[#0B0F1B] p-6 transition-colors hover:border-[#2B4A75]"
                     >
-                      <div
-                        className="relative w-full h-full transition-transform duration-500"
-                        style={{
-                          transformStyle: 'preserve-3d',
-                          WebkitTransformStyle: 'preserve-3d',
-                          transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
-                        }}
-                      >
-                        {/* Front */}
-                        <div
-                          className="absolute inset-0 rounded-2xl border border-[#232B3A] bg-[#0B0F1B] p-5 flex flex-col"
-                          style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
-                        >
-                          <div className="flex items-start justify-between gap-3">
-                            <h3 className="text-lg font-semibold text-[#E7EDF5]">{item.name}</h3>
-                            {item.url && (
-                              <a
-                                href={item.url}
-                                target="_blank"
-                                rel="noreferrer"
-                                onClick={(e) => e.stopPropagation()}
-                                aria-label={`${item.name} on GitHub`}
-                                title="View code"
-                                className="flex-none mt-0.5 text-[#67788F] hover:text-[#60A5FA] transition-colors"
-                              >
-                                <FaGithub className="text-lg" />
-                              </a>
-                            )}
-                          </div>
-                          {dates && <p className="text-[#67788F] text-xs mt-1">{dates}</p>}
-                          {description && (
-                            <p className="mt-3 text-[#B8C4D4] text-sm leading-relaxed flex-grow">{description}</p>
-                          )}
-                          <div className="flex flex-wrap gap-2 mt-3">
-                            {item.tags.map((tag) => (
-                              <span
-                                key={tag}
-                                className="px-2.5 py-1 text-xs font-medium rounded-full bg-[#0D1220] text-[#60A5FA] border border-[#232B3A]"
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-
-                        {/* Back */}
-                        <div
-                          className="absolute inset-0 rounded-2xl border border-[#232B3A] bg-[#0B0F1B] p-5 flex flex-col overflow-y-auto"
-                          style={{
-                            backfaceVisibility: 'hidden',
-                            WebkitBackfaceVisibility: 'hidden',
-                            transform: 'rotateY(180deg)',
-                          }}
-                        >
-                          <h3 className="text-lg font-semibold text-[#E7EDF5]">{item.name}</h3>
-                          {dates && <p className="text-[#67788F] text-xs mt-1 mb-3">{dates}</p>}
-                          <ul className="space-y-2">
-                            {details.map((d, i) => (
-                              <li key={i} className="flex gap-2 text-sm text-[#96A3B6] leading-relaxed">
-                                {details.length > 1 && <span className="text-[#60A5FA] mt-1 flex-shrink-0">•</span>}
-                                <span>{d}</span>
-                              </li>
-                            ))}
-                          </ul>
-                          {item.caseStudy && (
-                            <button
-                        type="button"
-                        onClick={(e) => { e.stopPropagation(); setStudyItem(item); }}
-                        className="mt-auto pt-3 self-start inline-flex items-center gap-1.5 text-sm font-medium text-[#60A5FA] hover:text-[#93C5FD] transition-colors"
-                      >
-                        Read the write-up <span aria-hidden="true">→</span>
-                      </button>
-                          )}
-                        </div>
+                      <div className="flex items-start justify-between gap-3">
+                        <h3 className="text-lg font-semibold text-[#E7EDF5]">{item.name}</h3>
+                        {item.url && (
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`${item.name} on GitHub`}
+                            title="View code"
+                            className="flex-none mt-0.5 text-[#67788F] hover:text-[#60A5FA] transition-colors"
+                          >
+                            <FaGithub className="text-lg" />
+                          </a>
+                        )}
+                      </div>
+                      {dates && <p className="text-[#67788F] text-xs mt-1">{dates}</p>}
+                      {description && <p className="mt-3 text-[#B8C4D4] text-sm leading-relaxed">{description}</p>}
+                      <div className="flex flex-wrap gap-2 mt-4">
+                        {item.tags.map((tag) => (
+                          <span key={tag} className="px-2.5 py-1 text-xs font-medium rounded-full bg-[#0D1220] text-[#60A5FA] border border-[#232B3A]">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      {isOpen && details.length > 0 && (
+                        <ul className="mt-4 space-y-2 border-t border-[#1A2130] pt-4">
+                          {details.map((d, i) => (
+                            <li key={i} className="flex gap-2 text-sm text-[#96A3B6] leading-relaxed">
+                              {details.length > 1 && <span className="text-[#60A5FA] mt-1 flex-shrink-0">•</span>}
+                              <span>{d}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      <div className="mt-auto flex items-center gap-4 pt-4">
+                        {details.length > 0 && (
+                          <button
+                            type="button"
+                            aria-expanded={isOpen}
+                            onClick={() => setOpenId(isOpen ? null : item.id)}
+                            className="text-sm font-medium text-[#8A99AE] hover:text-[#60A5FA] transition-colors"
+                          >
+                            {isOpen ? 'Hide details' : 'Details'} <span aria-hidden="true">{isOpen ? '↑' : '↓'}</span>
+                          </button>
+                        )}
+                        {item.caseStudy && (
+                          <button
+                            type="button"
+                            onClick={() => setStudyItem(item)}
+                            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#60A5FA] hover:text-[#93C5FD] transition-colors"
+                          >
+                            Read the write-up <span aria-hidden="true">→</span>
+                          </button>
+                        )}
                       </div>
                     </FadeUpCard>
                   );
