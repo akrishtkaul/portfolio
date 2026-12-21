@@ -367,8 +367,9 @@ export default function ProfessionalView() {
                 </a>
               </SectionHeading>
 
+              {/* Showcase: full rows of 3 on wide screens when the count allows, otherwise 2 per row. */}
               {showcase.length > 0 && (
-                <div className={`grid grid-cols-1 gap-5 mb-5 ${showcase.length % 3 === 0 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
+                <div className={`grid grid-cols-1 md:grid-cols-2 gap-5 mb-5 ${showcase.length % 3 === 0 ? 'lg:grid-cols-3' : ''}`}>
                   {showcase.map((item, idx) => {
                     const shots = screenshotsOf(item);
                     return (
@@ -448,11 +449,11 @@ export default function ProfessionalView() {
                             href={item.url}
                             target="_blank"
                             rel="noreferrer"
-                            aria-label={`${item.name} on GitHub`}
-                            title="View code"
+                            aria-label={isGithub(item.url) ? `${item.name} on GitHub` : `${item.name} website`}
+                            title={isGithub(item.url) ? 'View code' : 'Visit site'}
                             className="flex-none mt-0.5 text-[#67788F] hover:text-[#60A5FA] transition-colors"
                           >
-                            <FaGithub className="text-lg" />
+                            {isGithub(item.url) ? <FaGithub className="text-lg" /> : <FaExternalLinkAlt className="text-base" />}
                           </a>
                         )}
                       </div>
