@@ -3,6 +3,8 @@
 Context for future Claude sessions on Akrisht's portfolio site (akrishtkaul.com). Read this first.
 
 > **Source photos backup:** the original photos (full size, with GPS) are in the owner's Google Drive in a folder named `portfolio-photos`, with subfolders `portfolio/`, `columbia/`, `projects/` matching the Photos albums (backed up Dec 20, 2026). It's in their personal Google account (folder id `1isOtl5qy43tJpOmp5b6RWlU11LhL92zE`). The Drive connector usually points at the Eulerity work account; the owner switches it to the personal account (claude.ai → Settings → Connectors) when photos are needed, and was confirmed able to see the folder that way on Dec 20, 2026. If a search finds nothing, the connector is probably back on the work account. Mention this backup at the start of a session that needs source photos.
+>
+> **Adding photos later (owner's chosen workflow):** the owner adds new photos to the matching subfolder of `portfolio-photos` in Drive, connects the Drive connector to the personal account, and asks Claude to add them. Nothing is automatic: the site never reads from Drive. Download the new files, run them through `npm run photos` (gallery) or the same sips pipeline (columbia/projects), ask the owner for city-level captions, then commit and push when asked. Large HEIC originals are clunky through the connector; if that's a problem, suggest Google Drive for desktop, which syncs the folder locally under `~/Library/CloudStorage/`.
 
 ## What this is
 
