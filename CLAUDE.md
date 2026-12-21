@@ -2,7 +2,7 @@
 
 Context for future Claude sessions on Akrisht's portfolio site (akrishtkaul.com). Read this first.
 
-> **Reminder for the start of the next session:** remind the owner that they added the site's source photos to Google Drive (told Claude on Dec 20, 2026). The folder name wasn't given: ask for it, or find it with the Google Drive connector, and then record the folder name in the Photos section below.
+> **Source photos backup:** the original photos (full size, with GPS) are in the owner's Google Drive in a folder named `portfolio-photos`, with subfolders `portfolio/`, `columbia/`, `projects/` matching the Photos albums (backed up Dec 20, 2026). It's in their personal Google account (folder id `1isOtl5qy43tJpOmp5b6RWlU11LhL92zE`). The Drive connector usually points at the Eulerity work account; the owner switches it to the personal account (claude.ai → Settings → Connectors) when photos are needed, and was confirmed able to see the folder that way on Dec 20, 2026. If a search finds nothing, the connector is probably back on the work account. Mention this backup at the start of a session that needs source photos.
 
 ## What this is
 
@@ -55,7 +55,7 @@ Three photo folders, each with full size (~1600px) and `thumbs/` (~720px), all m
 - `src/photos/columbia/`: Education scrapbook (campus, BJJ, Bach Society). Photos app album "columbia". Captions in content.json `education[].photos`.
 - `src/photos/projects/`: project screenshots (FitBro, StonksGPT so far). Photos app album "projects". Listed per project in `items[].screenshots`.
 
-To pull from a Photos album: export it with `osascript` (Photos `export ... with using originals`) to the scratchpad, look at each image, then convert with `sips` (BMP round trip, then JPEG at 1600 / 720). This terminal can't read ~/Desktop (macOS privacy), so screenshots saved there must go through Photos or be moved. The owner has added the source photos to Google Drive (folder name not recorded yet); the Drive connector can search and download them. The originals are also in the Photos app; the processed copies are in git.
+To pull from a Photos album: export it with `osascript` (Photos `export ... with using originals`) to the scratchpad, look at each image, then convert with `sips` (BMP round trip, then JPEG at 1600 / 720). This terminal can't read ~/Desktop (macOS privacy), so screenshots saved there must go through Photos or be moved. The originals are backed up in the owner's personal Google Drive, folder `portfolio-photos` (see the note at the top); to use them, either reconnect the Drive connector to the personal account or have the owner download the folder. The originals are also in the Photos app; the processed copies are in git.
 
 ### Gallery
 
