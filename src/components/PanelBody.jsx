@@ -8,7 +8,7 @@ import Gallery, { Lightbox } from './Gallery';
 import EducationScrapbook from './EducationScrapbook';
 import ExperienceGraph from './ExperienceGraph';
 import CaseStudy from './CaseStudy';
-import { FaChevronDown, FaEnvelope, FaExternalLinkAlt, FaGithub, FaLinkedin, FaMapMarkerAlt } from 'react-icons/fa';
+import { FaEnvelope, FaExternalLinkAlt, FaGithub, FaLinkedin, FaMapMarkerAlt } from 'react-icons/fa';
 
 function stripUrl(url) {
   return url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
@@ -139,34 +139,7 @@ function AboutView({ about }) {
   );
 }
 
-// Props that make a non-button element act like one for keyboard users:
-// focusable with Tab, activated with Enter or Space.
-function pressable(onPress, expanded) {
-  return {
-    role: 'button',
-    tabIndex: 0,
-    'aria-expanded': expanded,
-    onClick: onPress,
-    onKeyDown: (e) => {
-      if (e.target !== e.currentTarget) return;
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        onPress();
-      }
-    },
-  };
-}
-
 const LABEL = { fontSize: 10, color: '#67788F', letterSpacing: '0.12em', textTransform: 'uppercase' };
-
-function CardLink({ url }) {
-  if (!url) return null;
-  return (
-    <a href={url} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="panel-card-link" title={stripUrl(url)}>
-      <FaExternalLinkAlt />
-    </a>
-  );
-}
 
 function ListHeader({ label, count, allOpen, onToggle }) {
   return (
@@ -183,10 +156,6 @@ function ListHeader({ label, count, allOpen, onToggle }) {
   );
 }
 
-function Chevron({ open }) {
-  return <FaChevronDown className="panel-chevron" style={{ transform: open ? 'rotate(180deg)' : 'none' }} />;
-}
-
 function Bullets({ items }) {
   return (
     <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 5 }}>
@@ -200,41 +169,68 @@ function Bullets({ items }) {
   );
 }
 
-function useOpenSet(ids) {
-  const [open, setOpen] = useState({});
-  const allOpen = ids.length > 0 && ids.every((id) => open[id]);
-  const toggle = (id) => setOpen((s) => ({ ...s, [id]: !s[id] }));
-  const toggleAll = () => setOpen(Object.fromEntries(ids.map((id) => [id, !allOpen])));
-  return { open, allOpen, toggle, toggleAll };
+// Projects panel: a home screen of app icons (public/icons/apps/<id>.png,
+// 32x32 pixel sprites). Opening an app shows that project's page.
+function AppIcon({ item, onOpen }) {
+  return (
+    <button type="button" className="app-icon" onClick={() => onOpen(item.id)} title={item.name}>
+      <img className="app-icon-img" src={`/icons/apps/${item.id}.png`} alt="" />
+      <span className="app-icon-label">{item.appName || item.name}</span>
+    </button>
+  );
 }
 
-// Shows up to three thumbnails; the third says "+N" when there are more.
-// Every screenshot is still reachable in the viewer.
-function ScreenshotStrip({ shots, onOpen }) {
-  const shown = shots.slice(0, 3);
-  const extra = shots.length - shown.length;
+function AppPage({ item, onBack, onStudy, onViewer }) {
+  const description = isPlaceholder(item.description) ? null : item.description;
+  const details = (item.details || []).filter((d) => !isPlaceholder(d));
+  // A composed cover ("cover": true) is for the professional view's wide frames;
+  // the app page shows the individual screens instead.
+  const all = screenshotsOf(item);
+  const screens = all.filter((sh) => !sh.cover);
+  const shots = screens.length ? screens : all;
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: `repeat(${shown.length}, 1fr)`, gap: 5, marginTop: 9 }}>
-      {shown.map((s, i) => (
-        <button
-          key={s.file}
-          type="button"
-          className="gallery-tile"
-          title={s.caption || undefined}
-          onClick={(e) => {
-            e.stopPropagation();
-            onOpen(i);
-          }}
-          style={{ position: 'relative', display: 'block', padding: 0, aspectRatio: '16 / 9', overflow: 'hidden', border: '1px solid #1E2532', background: '#0D1220', cursor: 'zoom-in' }}
-        >
-          <img src={s.thumb} alt={s.caption || 'Screenshot'} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }} />
-          {extra > 0 && i === shown.length - 1 && (
-            <span style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(4, 6, 12, 0.62)', color: '#E7EDF5', fontSize: 13, fontWeight: 600 }}>
-              +{extra}
-            </span>
+    <div className="panel-reveal">
+      <button type="button" className="panel-text-btn" onClick={onBack} style={{ marginBottom: 10 }}>
+        ← apps
+      </button>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <img src={`/icons/apps/${item.id}.png`} alt="" style={{ width: 64, height: 64, imageRendering: 'pixelated', flex: 'none' }} />
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ color: '#E7EDF5', fontSize: 14, fontWeight: 600 }}>{item.name}</div>
+          {item.url && (
+            <a href={item.url} target="_blank" rel="noreferrer" className="xp-link app-page-link" title={stripUrl(item.url)}>
+              <FaExternalLinkAlt style={{ flex: 'none' }} />
+              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{stripUrl(item.url)}</span>
+            </a>
           )}
+        </div>
+      </div>
+      {description && <p style={{ margin: '10px 0 0', color: '#96A3B6', fontSize: 11, lineHeight: 1.55, textWrap: 'pretty' }}>{description}</p>}
+      {shots.length > 0 && (
+        // App Store-style row: large screenshots at their own aspect ratio, scrolling sideways.
+        <div className="app-shots no-scrollbar">
+          {shots.map((sh, i) => (
+            <button key={sh.file} type="button" className="gallery-tile app-shot" title={sh.caption || undefined} onClick={() => onViewer({ photos: shots, index: i })}>
+              <img src={sh.thumb} alt={sh.caption || 'Screenshot'} loading="lazy" />
+            </button>
+          ))}
+        </div>
+      )}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 9 }}>
+        {item.tags.map((t) => (
+          <span key={t} className="about-chip">{t}</span>
+        ))}
+      </div>
+      {details.length > 0 && (
+        <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid #171D28' }}>
+          <Bullets items={details} />
+        </div>
+      )}
+      {item.caseStudy && (
+        <button type="button" className="panel-text-btn" style={{ marginTop: 10, color: '#60A5FA', fontSize: 11 }} onClick={() => onStudy(item)}>
+          read the write-up →
         </button>
-      ))}
+      )}
     </div>
   );
 }
@@ -245,57 +241,25 @@ function WorkView({ items }) {
   // (stable within each group, so content.json order breaks ties).
   const rank = (i) => (screenshotsOf(i).length ? 0 : i.url ? 1 : 2);
   const ordered = [...projects].sort((a, b) => rank(a) - rank(b));
-  const { open, allOpen, toggle, toggleAll } = useOpenSet(ordered.map((i) => i.id));
+  const [openId, setOpenId] = useState(null);
   const [study, setStudy] = useState(null);
   const [viewer, setViewer] = useState(null);
+  const current = ordered.find((i) => i.id === openId);
 
   return (
     <div>
-      <ListHeader label="projects" count={ordered.length} allOpen={allOpen} onToggle={toggleAll} />
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
-        {ordered.map((it) => {
-          const isOpen = !!open[it.id];
-          const description = isPlaceholder(it.description) ? null : it.description;
-          const details = (it.details || []).filter((d) => !isPlaceholder(d));
-
-          return (
-            <div key={it.id} {...pressable(() => toggle(it.id), isOpen)} className={`panel-card is-clickable${it.featured ? ' is-featured' : ''}`}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ flex: 1, minWidth: 0, color: '#E7EDF5', fontSize: 12.5, fontWeight: 600 }}>{it.name}</span>
-                <CardLink url={it.url} />
-                <Chevron open={isOpen} />
-              </div>
-              {description && <p style={{ margin: '5px 0 0', color: '#96A3B6', fontSize: 11, lineHeight: 1.55, textWrap: 'pretty' }}>{description}</p>}
-              {screenshotsOf(it).length > 0 && (
-                <ScreenshotStrip shots={screenshotsOf(it)} onOpen={(i) => setViewer({ photos: screenshotsOf(it), index: i })} />
-              )}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 8 }}>
-                {it.tags.map((t) => (
-                  <span key={t} className="about-chip">{t}</span>
-                ))}
-              </div>
-              {isOpen && details.length > 0 && (
-                <div className="panel-reveal" style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid #171D28' }}>
-                  <Bullets items={details} />
-                  {it.caseStudy && (
-                    <button
-                      type="button"
-                      className="panel-text-btn"
-                      style={{ marginTop: 10, color: '#60A5FA', fontSize: 11 }}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setStudy(it);
-                      }}
-                    >
-                      read the write-up →
-                    </button>
-                  )}
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
+      {current ? (
+        <AppPage item={current} onBack={() => setOpenId(null)} onStudy={setStudy} onViewer={setViewer} />
+      ) : (
+        <>
+          <ListHeader label="projects" count={ordered.length} />
+          <div className="app-grid">
+            {ordered.map((it) => (
+              <AppIcon key={it.id} item={it} onOpen={setOpenId} />
+            ))}
+          </div>
+        </>
+      )}
       {study && <CaseStudy item={study} onClose={() => setStudy(null)} />}
       {viewer && (
         <Lightbox

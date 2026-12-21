@@ -130,9 +130,10 @@
     },
     {
       "id": "glug",
+      "appName": "Glug",
       "type": ["experience", "project"],
       "screenshots": [
-        { "file": "glug-cover.jpg", "caption": "Glug · feed, profile, and scanner" },
+        { "file": "glug-cover.jpg", "caption": "Glug · feed, profile, and scanner", "cover": true },
         { "file": "glug-feed.jpg", "caption": "Glug · friends' feed" },
         { "file": "glug-profile.jpg", "caption": "Glug · profile and taste match" },
         { "file": "glug-scanner.jpg", "caption": "Glug · wine list and bottle scanner" }
@@ -333,6 +334,7 @@
     },
     {
       "id": "tire-model-surrogate",
+      "appName": "Tire Model",
       "type": ["project"],
       "featured": false,
       "professional": true,
@@ -349,6 +351,7 @@
     },
     {
       "id": "songs-analysis",
+      "appName": "Songs Pop",
       "type": ["project"],
       "featured": false,
       "org": null,

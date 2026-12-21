@@ -12,7 +12,7 @@ const ICONS = {
 
 const TITLES = {
   about: 'about.txt',
-  work: 'projects.dir',
+  work: 'projects/',
   experience: 'experience.log',
   education: 'education.txt',
   gallery: 'gallery/',
