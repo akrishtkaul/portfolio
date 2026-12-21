@@ -9,12 +9,13 @@
       "Musician & Breakdancer"
     ],
     "bio": [
-      "I like building things people actually use. Some days that's an AI agent running in production, some days it's firmware keeping a race car's battery pack safe, and some days it's a full-stack app built from scratch.",
-      "I'm happiest somewhere between hardware and software: I'll lay out a PCB, then turn around and build the UI that runs on it. I care a lot about stuff that holds up in the real world, and I do my best work on a team, whether that's teaching, debugging side by side, or figuring something out together."
+      "Hey there! I like building things people actually use, whether that's an AI agent, firmware, or a full-stack app. I don't stick to just software either: I'll lay out a PCB, then turn around and write the code that runs on it.",
+      "These days I'm shipping backend code, teaching, and building an app on the side. I do my best work with other people, debugging side by side or explaining something until it clicks."
     ],
-    "personalNote": "Outside of code, you'll find me making music, breakdancing, rolling at BJJ, hosting friends, or hunting down a new spot to eat in NYC.",
+    "bioHint": "Click the icons on the left to explore my experience, projects, and more.",
+    "personalNote": "Outside of code, you'll find me making music, breakdancing, rolling at BJJ, cooking, hosting friends, or hunting down a new spot to eat in NYC.",
     "quickFacts": ["Columbia CS '28"],
-    "hobbies": ["making music", "breakdancing", "BJJ", "hosting friends", "finding new NYC food spots"],
+    "hobbies": ["making music", "breakdancing", "BJJ", "cooking", "hosting friends", "finding new NYC food spots"],
     "assistantContext": [
       "Junior at Columbia studying Computer Science, graduating May 2028. Spent freshman year at Boston University before transferring to Columbia.",
       "Collaborative and outgoing, does the best work on a team, and genuinely enjoys teaching (TAs two Columbia CS courses).",

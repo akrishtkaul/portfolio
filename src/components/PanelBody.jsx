@@ -8,7 +8,7 @@ import Gallery, { Lightbox } from './Gallery';
 import EducationScrapbook from './EducationScrapbook';
 import ExperienceGraph from './ExperienceGraph';
 import CaseStudy from './CaseStudy';
-import { FaEnvelope, FaExternalLinkAlt, FaGithub, FaLinkedin, FaMapMarkerAlt } from 'react-icons/fa';
+import { FaEnvelope, FaExternalLinkAlt, FaGithub, FaGraduationCap, FaLinkedin, FaMapMarkerAlt } from 'react-icons/fa';
 
 function stripUrl(url) {
   return url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
@@ -33,7 +33,6 @@ function AboutView({ about }) {
   const bioParas = (about.bio || []).filter((p) => !isPlaceholder(p));
   const hobbies = (about.hobbies || []).filter((h) => !isPlaceholder(h));
   const [stackTab, setStackTab] = useState(0);
-  const roles = (about.taglineWords || []).filter((w) => !isPlaceholder(w)).map((w) => w.toLowerCase());
   const facts = (about.quickFacts || []).filter((f) => !isPlaceholder(f));
 
   const contacts = [
@@ -60,81 +59,80 @@ function AboutView({ about }) {
         </div>
         <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
           <div style={{ fontWeight: 700, fontSize: 21, color: '#E7EDF5', lineHeight: 1.1, letterSpacing: '-0.01em' }}>{about.name}</div>
-          {roles.length > 0 && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', columnGap: 7, rowGap: 1, fontSize: 11.5, color: '#60A5FA', lineHeight: 1.45 }}>
-              {roles.map((r, i) => (
-                <span key={r} style={{ display: 'inline-flex', gap: 7 }}>
-                  {i > 0 && <span style={{ color: '#2E4466' }}>·</span>}
-                  {r}
-                </span>
-              ))}
-            </div>
-          )}
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 8, rowGap: 2, fontSize: 10.5, color: '#8A99AE' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              <FaMapMarkerAlt style={{ color: '#60A5FA', flex: 'none' }} />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 2, marginTop: 2, fontSize: 10.5, color: '#8A99AE' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <FaMapMarkerAlt style={{ color: '#60A5FA', flex: 'none', width: 11 }} />
               {about.location}
             </span>
             {facts.map((f) => (
-              <span key={f} style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ color: '#2E3A4F' }}>·</span>
+              <span key={f} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <FaGraduationCap style={{ color: '#60A5FA', flex: 'none', width: 11 }} />
                 {f}
               </span>
             ))}
           </div>
-        </div>
-      </div>
-
-      <div style={{ display: 'flex', gap: 6 }}>
-        {contacts.map(({ key, icon, label, href }) => (
-          <a key={key} href={href} target="_blank" rel="noreferrer" className="about-link">
-            {icon}
-            <span>{label}</span>
-          </a>
-        ))}
-      </div>
-
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
-        {bioParas.map((p, i) => (
-          <p key={i} style={{ margin: 0, color: i === 0 ? '#D5DDE8' : '#AEBBCB', fontSize: 12, lineHeight: 1.7, textWrap: 'pretty' }}>{p}</p>
-        ))}
-      </div>
-
-      {hobbies.length > 0 && (
-        <div>
-          <div style={sectionLabel}>off the clock</div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-            {hobbies.map((h) => (
-              <span key={h} className="about-chip">{h}</span>
+          {/* Handles sit in the header, left-aligned under the name. */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 4 }}>
+            {contacts.map(({ key, icon, label, href }) => (
+              <a key={key} href={href} target="_blank" rel="noreferrer" className="about-link" style={{ flex: "none", padding: "5px 9px" }}>
+                {icon}
+                <span>{label}</span>
+              </a>
             ))}
           </div>
         </div>
-      )}
+      </div>
 
-      {activeStack && (
-        <div className="panel-card">
-          <div style={{ ...sectionLabel, marginBottom: 8 }}>stack</div>
-          <div className="about-tabs" role="tablist">
-            {skillRows.map((row, i) => (
-              <button
-                key={row.label}
-                type="button"
-                role="tab"
-                aria-selected={row === activeStack}
-                className={`about-tab${row === activeStack ? ' is-active' : ''}`}
-                onClick={() => setStackTab(i)}
-              >
-                {row.label}
-              </button>
-            ))}
-          </div>
-          <div key={activeStack.label} className="panel-reveal" style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 9 }}>
-            {activeStack.items.map((it) => (
-              <span key={it} className="about-chip">{it}</span>
-            ))}
-          </div>
+      {/* Two columns: bio on the left; off the clock + stack box on the right.
+          Wraps to one column when the panel is narrow. */}
+      <div className="about-cols">
+        <div className="about-col-bio">
+          {bioParas.map((p, i) => (
+            <p key={i} style={{ margin: 0, color: '#D5DDE8', fontSize: 12, lineHeight: 1.7, textWrap: 'pretty' }}>{p}</p>
+          ))}
+          {about.bioHint && !isPlaceholder(about.bioHint) && (
+            <p style={{ margin: '2px 0 0', color: '#67788F', fontSize: 11.5, fontStyle: 'italic', lineHeight: 1.6 }}>{about.bioHint}</p>
+          )}
         </div>
-      )}
+
+        <div className="about-col-side">
+          {hobbies.length > 0 && (
+            <div>
+              <div style={sectionLabel}>off the clock</div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+                {hobbies.map((h) => (
+                  <span key={h} className="about-chip">{h}</span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeStack && (
+            <div className="panel-card about-stack">
+              <div style={{ ...sectionLabel, marginBottom: 8 }}>stack</div>
+              <div className="about-tabs" role="tablist">
+                {skillRows.map((row, i) => (
+                  <button
+                    key={row.label}
+                    type="button"
+                    role="tab"
+                    aria-selected={row === activeStack}
+                    className={`about-tab${row === activeStack ? ' is-active' : ''}`}
+                    onClick={() => setStackTab(i)}
+                  >
+                    {row.label}
+                  </button>
+                ))}
+              </div>
+              <div key={activeStack.label} className="panel-reveal" style={{ display: 'flex', flexWrap: 'wrap', alignContent: 'flex-start', gap: 4, marginTop: 9 }}>
+                {activeStack.items.map((it) => (
+                  <span key={it} className="about-chip">{it}</span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
