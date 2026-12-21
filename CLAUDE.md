@@ -68,11 +68,11 @@ To add photos: `npm run photos -- <path>`. It resizes, strips all metadata (GPS 
 ## Open ideas / possible next steps
 
 - **Glug link:** `items[glug].url` is the website, https://www.glug-wine.com/ (set Dec 20, 2026). No App Store link yet.
-- **Project links:** FitBro, StonksGPT (`Tobbs2005/StonksGPT`, a teammate's repo), Add Up Cafe, and What Makes Songs Pop link to GitHub. WasteWise and Glug repos are private (don't link). Minishell and Tire Model Surrogate have no repo on GitHub yet.
-- **WasteWise** has no result/metric yet, so it was un-featured and moved below the other projects. FitBro and StonksGPT are the featured projects. WasteWise and FitBro were finished in Aug 2026.
+- **Project links:** FitBro, StonksGPT (`Tobbs2005/StonksGPT`, a teammate's repo), Add Up Cafe, and What Makes Songs Pop link to GitHub. The Glug repo is private (don't link). Minishell and Tire Model Surrogate have no repo on GitHub yet.
+- **WasteWise was removed entirely** (Dec 20, 2026; owner: "bad project, we have stronger stuff"). Don't add it back. FitBro and StonksGPT are the featured projects.
 - **Minishell date** is a guess ("2026").
 - **Mobile:** layout changes (5 icons, card panels, photo viewer arrows below the photo on phones, scrapbook, git graph) haven't been checked on a real phone.
-- **More project screenshots:** owner plans to add more (Glug, WasteWise, Add Up Cafe) to the "projects" album. Photos of the owner at the gallery spots should go in the Gallery, not About.
+- **More project screenshots:** owner plans to add more (Glug, Add Up Cafe) to the "projects" album. Photos of the owner at the gallery spots should go in the Gallery, not About.
 - **Storage Buddy:** card title stays "Full Stack Intern" (confirmed); the Build Lab club tag says "first full-stack engineer · Storage Buddy" on purpose.
 - **Branch `og-2025`** (local only, not pushed): the first version of the site from Aug 17, 2025 (commit `030d198`), kept to compare progress.
 

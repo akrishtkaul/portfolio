@@ -212,11 +212,11 @@ function Diff({ it, onStudy }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 9 }}>
           {it.url && (
             <a href={it.url} target="_blank" rel="noreferrer" className="xp-link">
-              <FaExternalLinkAlt style={{ fontSize: 8 }} /> {it.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
+              <FaExternalLinkAlt style={{ fontSize: 9 }} /> {it.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
             </a>
           )}
           {it.caseStudy && (
-            <button type="button" className="panel-text-btn" style={{ color: LIT, fontSize: 10.5 }} onClick={() => onStudy(it)}>
+            <button type="button" className="panel-text-btn" style={{ color: LIT, fontSize: 11 }} onClick={() => onStudy(it)}>
               read the write-up →
             </button>
           )}

@@ -8,10 +8,24 @@ import Typewriter from './Typewriter';
 import useHint, { triggerHints } from '../hooks/useHint';
 import { Lightbox, PHOTOS } from './Gallery';
 import CaseStudy from './CaseStudy';
+import { screenshotsOf } from '../utils/screenshots';
 
 // How many gallery photos the professional view previews (the viewer can
 // still step through all of them).
 const PHOTO_STRIP_COUNT = 5;
+
+// Small uppercase eyebrow over a section title.
+function SectionHeading({ eyebrow, title, children }) {
+  return (
+    <div className="mb-7">
+      <div className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#60A5FA]">{eyebrow}</div>
+      <div className="mt-1.5 flex items-center gap-3">
+        <h2 className="text-[1.75rem] leading-tight font-bold tracking-tight text-[#E7EDF5]">{title}</h2>
+        {children}
+      </div>
+    </div>
+  );
+}
 
 function FadeUpCard({ children, delay = 0, className = '', style = {}, ...props }) {
   const ref = useRef(null);
@@ -50,6 +64,7 @@ export default function ProfessionalView() {
   const [flippedId, setFlippedId] = useState(null);
   const [photoIndex, setPhotoIndex] = useState(null);
   const [studyItem, setStudyItem] = useState(null);
+  const [shotViewer, setShotViewer] = useState(null);
   const closeStudy = useCallback(() => setStudyItem(null), []);
   const closePhoto = useCallback(() => setPhotoIndex(null), []);
   const stepPhoto = useCallback((d) => setPhotoIndex((i) => (i + d + PHOTOS.length) % PHOTOS.length), []);
@@ -62,6 +77,9 @@ export default function ProfessionalView() {
   const education = content.education.find((e) => e.id === 'columbia');
   const experienceItems = content.items.filter((i) => i.type.includes('experience') && i.professional);
   const projectItems = content.items.filter((i) => i.type.includes('project') && i.professional);
+  // Projects with screenshots get large showcase cards; the rest stay in the grid.
+  const showcase = projectItems.filter((i) => screenshotsOf(i).length > 0);
+  const otherProjects = projectItems.filter((i) => screenshotsOf(i).length === 0);
 
   const handleOpen = useCallback(() => {
     // Dismiss the boot screen if it's still showing — without this, closing
@@ -252,34 +270,63 @@ export default function ProfessionalView() {
               </div>
             </div>
 
-            <div className="mt-16">
-              <h2 className="text-2xl font-bold text-[#E7EDF5] mb-6">Recent Experiences</h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {experienceItems.map((item, idx) => (
-                  <FadeUpCard key={item.id} delay={idx * 70} className="flex flex-col h-full rounded-2xl border border-[#232B3A] bg-[#0B0F1B] p-5">
-                    <h3 className="text-lg font-semibold text-[#E7EDF5]">{item.org}</h3>
-                    <p className="text-[#60A5FA] font-medium text-sm mt-0.5">{item.role}</p>
-                    {!isPlaceholder(item.dates) && <p className="text-[#67788F] text-xs mt-1">{item.dates}</p>}
-                    {!isPlaceholder(item.description) && (
-                      <p className="mt-3 text-[#B8C4D4] text-sm leading-relaxed">{item.description}</p>
-                    )}
-                    {item.caseStudy && (
-                      <button
-                        type="button"
-                        onClick={(e) => { e.stopPropagation(); setStudyItem(item); }}
-                        className="mt-auto pt-4 self-start inline-flex items-center gap-1.5 text-sm font-medium text-[#60A5FA] hover:text-[#93C5FD] transition-colors"
-                      >
-                        Read the write-up <span aria-hidden="true">→</span>
-                      </button>
-                    )}
-                  </FadeUpCard>
-                ))}
-              </div>
+            <div className="mt-20">
+              <SectionHeading eyebrow="Experience" title="Where I've worked" />
+              <ol className="relative">
+                {experienceItems.map((item, idx) => {
+                  const dates = isPlaceholder(item.dates) ? null : item.dates;
+                  const incoming = /incoming/i.test(item.role || '');
+                  const current = !incoming && /present/i.test(dates || '');
+                  const last = idx === experienceItems.length - 1;
+                  return (
+                    <FadeUpCard key={item.id} delay={idx * 60}>
+                      <li className="relative grid grid-cols-[20px_1fr] md:grid-cols-[150px_20px_1fr] gap-x-4 md:gap-x-6">
+                        {/* Dates (desktop: left column) */}
+                        <div className="hidden md:block pt-1 text-right text-sm text-[#67788F] tabular-nums">{dates}</div>
+                        {/* Rail + node */}
+                        <div className="relative flex justify-center">
+                          {!last && <span className="absolute top-5 bottom-0 w-px bg-[#232B3A]" aria-hidden="true" />}
+                          <span
+                            aria-hidden="true"
+                            className={`relative mt-1.5 h-3 w-3 rounded-full border-2 ${
+                              incoming ? 'border-dashed border-[#60A5FA] bg-transparent' : current ? 'border-[#60A5FA] bg-[#60A5FA] shadow-[0_0_0_4px_rgba(96,165,250,0.15)]' : 'border-[#3A4760] bg-[#0B0F1B]'
+                            }`}
+                          />
+                        </div>
+                        {/* Content */}
+                        <div className={last ? 'pb-2' : 'pb-9'}>
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                            <h3 className="text-lg font-semibold text-[#E7EDF5]">{item.org}</h3>
+                            {(incoming || current) && (
+                              <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium border ${incoming ? 'border-dashed border-[#2B4A75] text-[#93C5FD]' : 'border-[#2B4A75] text-[#60A5FA] bg-[#60A5FA]/10'}`}>
+                                {incoming ? 'Incoming' : 'Current'}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-[#60A5FA] font-medium text-sm mt-0.5">{item.role}</p>
+                          {dates && <p className="md:hidden text-[#67788F] text-xs mt-1">{dates}</p>}
+                          {!isPlaceholder(item.description) && (
+                            <p className="mt-2.5 max-w-2xl text-[#B8C4D4] text-[15px] leading-relaxed">{item.description}</p>
+                          )}
+                          {item.caseStudy && (
+                            <button
+                              type="button"
+                              onClick={() => setStudyItem(item)}
+                              className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-[#60A5FA] hover:text-[#93C5FD] transition-colors"
+                            >
+                              Read the write-up <span aria-hidden="true">→</span>
+                            </button>
+                          )}
+                        </div>
+                      </li>
+                    </FadeUpCard>
+                  );
+                })}
+              </ol>
             </div>
 
-            <div className="mt-16">
-              <div className="flex items-center gap-3 mb-6">
-                <h2 className="text-2xl font-bold text-[#E7EDF5]">Projects</h2>
+            <div className="mt-20">
+              <SectionHeading eyebrow="Projects" title="Things I've built">
                 <a
                   href={about.contact.github}
                   target="_blank"
@@ -289,10 +336,71 @@ export default function ProfessionalView() {
                 >
                   <FaGithub className="text-2xl" />
                 </a>
-              </div>
+              </SectionHeading>
+
+              {showcase.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+                  {showcase.map((item, idx) => {
+                    const shots = screenshotsOf(item);
+                    return (
+                      <FadeUpCard key={item.id} delay={idx * 80} className="group flex flex-col overflow-hidden rounded-2xl border border-[#232B3A] bg-[#0B0F1B] transition-colors hover:border-[#2B4A75]">
+                        <button
+                          type="button"
+                          onClick={() => setShotViewer({ photos: shots, index: 0 })}
+                          className="relative block w-full overflow-hidden border-b border-[#232B3A] bg-[#0D1220] cursor-zoom-in"
+                          style={{ aspectRatio: '16 / 9', padding: 0 }}
+                          aria-label={`View ${item.name} screenshots`}
+                        >
+                          <img src={shots[0].thumb} alt={shots[0].caption || item.name} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+                          <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0F1B]/70 via-transparent to-transparent" />
+                          {shots.length > 1 && (
+                            <span className="absolute bottom-3 right-3 rounded-full border border-[#2B4A75] bg-[#0B0F1B]/85 px-2.5 py-1 text-xs font-medium text-[#C6D0DD]">
+                              {shots.length} screenshots
+                            </span>
+                          )}
+                        </button>
+                        <div className="flex flex-1 flex-col p-6">
+                          <div className="flex items-start justify-between gap-3">
+                            <h3 className="text-xl font-semibold text-[#E7EDF5]">{item.name}</h3>
+                            {item.url && (
+                              <a
+                                href={item.url}
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label={`${item.name} on GitHub`}
+                                title="View code"
+                                className="flex-none mt-1 text-[#67788F] hover:text-[#60A5FA] transition-colors"
+                              >
+                                <FaGithub className="text-lg" />
+                              </a>
+                            )}
+                          </div>
+                          {!isPlaceholder(item.description) && <p className="mt-2 text-[#B8C4D4] text-[15px] leading-relaxed">{item.description}</p>}
+                          <div className="mt-4 flex flex-wrap gap-2">
+                            {item.tags.map((tag) => (
+                              <span key={tag} className="px-2.5 py-1 text-xs font-medium rounded-full bg-[#0D1220] text-[#60A5FA] border border-[#232B3A]">
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                          {item.caseStudy && (
+                            <button
+                              type="button"
+                              onClick={() => setStudyItem(item)}
+                              className="mt-auto pt-5 self-start inline-flex items-center gap-1.5 text-sm font-medium text-[#60A5FA] hover:text-[#93C5FD] transition-colors"
+                            >
+                              Read the write-up <span aria-hidden="true">→</span>
+                            </button>
+                          )}
+                        </div>
+                      </FadeUpCard>
+                    );
+                  })}
+                </div>
+              )}
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {projectItems.map((item, idx) => {
+                {otherProjects.map((item, idx) => {
                   const isFlipped = flippedId === item.id;
                   const dates = isPlaceholder(item.dates) ? null : item.dates;
                   const description = isPlaceholder(item.description) ? null : item.description;
@@ -388,11 +496,8 @@ export default function ProfessionalView() {
             </div>
 
             {PHOTOS.length > 0 && (
-              <div className="mt-16">
-                <div className="flex items-baseline gap-3 mb-6">
-                  <h2 className="text-2xl font-bold text-[#E7EDF5]">Photos</h2>
-                  <span className="text-[#67788F] text-sm">from my travels</span>
-                </div>
+              <div className="mt-20">
+                <SectionHeading eyebrow="Photos" title="From my travels" />
                 <div className="grid grid-cols-3 md:grid-cols-5 gap-3">
                   {PHOTOS.slice(0, PHOTO_STRIP_COUNT).map((p, idx) => (
                     <FadeUpCard key={p.file} delay={idx * 60}>
@@ -420,6 +525,14 @@ export default function ProfessionalView() {
         </div>
       )}
       {photoIndex !== null && <Lightbox index={photoIndex} onClose={closePhoto} onStep={stepPhoto} />}
+      {shotViewer && (
+        <Lightbox
+          photos={shotViewer.photos}
+          index={shotViewer.index}
+          onClose={() => setShotViewer(null)}
+          onStep={(d) => setShotViewer((v) => ({ ...v, index: (v.index + d + v.photos.length) % v.photos.length }))}
+        />
+      )}
       {studyItem && <CaseStudy item={studyItem} onClose={closeStudy} />}
     </>
   );

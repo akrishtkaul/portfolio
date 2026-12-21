@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import content from '../data/content.json';
 import { isPlaceholder } from '../utils/placeholder';
+import { screenshotsOf } from '../utils/screenshots';
 import profilePhoto from '../assets/akrisht_professional.jpg';
 import Assistant from './Assistant';
 import Gallery, { Lightbox } from './Gallery';
@@ -15,8 +16,8 @@ function stripUrl(url) {
 
 function StatusView({ large }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 5, fontSize: 11 }}>
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, fontSize: 11, borderBottom: '1px dotted #1A202C', paddingBottom: 5 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 5, fontSize: 11.5 }}>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, fontSize: 11.5, borderBottom: '1px dotted #1A202C', paddingBottom: 5 }}>
         <span style={{ color: '#67788F' }}>visitor@akrisht</span>
         <span style={{ color: '#3D4658' }}>:</span>
         <span style={{ color: '#67788F' }}>~$</span>
@@ -45,7 +46,7 @@ function AboutView({ about }) {
     .map(([label, items]) => ({ label, items: (items || []).filter((i) => !isPlaceholder(i)) }))
     .filter((row) => row.items.length);
 
-  const sectionLabel = { fontSize: 9, color: '#67788F', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 6 };
+  const sectionLabel = { fontSize: 10, color: '#67788F', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 6 };
   const activeStack = skillRows[Math.min(stackTab, skillRows.length - 1)];
 
   return (
@@ -60,7 +61,7 @@ function AboutView({ about }) {
         <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
           <div style={{ fontWeight: 700, fontSize: 21, color: '#E7EDF5', lineHeight: 1.1, letterSpacing: '-0.01em' }}>{about.name}</div>
           {roles.length > 0 && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', columnGap: 7, rowGap: 1, fontSize: 11, color: '#60A5FA', lineHeight: 1.45 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', columnGap: 7, rowGap: 1, fontSize: 11.5, color: '#60A5FA', lineHeight: 1.45 }}>
               {roles.map((r, i) => (
                 <span key={r} style={{ display: 'inline-flex', gap: 7 }}>
                   {i > 0 && <span style={{ color: '#2E4466' }}>·</span>}
@@ -69,7 +70,7 @@ function AboutView({ about }) {
               ))}
             </div>
           )}
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 8, rowGap: 2, fontSize: 10, color: '#8A99AE' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 8, rowGap: 2, fontSize: 10.5, color: '#8A99AE' }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
               <FaMapMarkerAlt style={{ color: '#60A5FA', flex: 'none' }} />
               {about.location}
@@ -95,7 +96,7 @@ function AboutView({ about }) {
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
         {bioParas.map((p, i) => (
-          <p key={i} style={{ margin: 0, color: i === 0 ? '#D5DDE8' : '#AEBBCB', fontSize: 11.5, lineHeight: 1.7, textWrap: 'pretty' }}>{p}</p>
+          <p key={i} style={{ margin: 0, color: i === 0 ? '#D5DDE8' : '#AEBBCB', fontSize: 12, lineHeight: 1.7, textWrap: 'pretty' }}>{p}</p>
         ))}
       </div>
 
@@ -156,7 +157,7 @@ function pressable(onPress, expanded) {
   };
 }
 
-const LABEL = { fontSize: 9, color: '#67788F', letterSpacing: '0.12em', textTransform: 'uppercase' };
+const LABEL = { fontSize: 10, color: '#67788F', letterSpacing: '0.12em', textTransform: 'uppercase' };
 
 function CardLink({ url }) {
   if (!url) return null;
@@ -192,7 +193,7 @@ function Bullets({ items }) {
       {items.map((d, i) => (
         <li key={i} style={{ display: 'flex', gap: 7, alignItems: 'flex-start' }}>
           <span style={{ flex: 'none', width: 4, height: 4, marginTop: 6, background: '#60A5FA' }} />
-          <span style={{ flex: 1, minWidth: 0, color: '#AEBBCB', fontSize: 10.5, lineHeight: 1.6, textWrap: 'pretty' }}>{d}</span>
+          <span style={{ flex: 1, minWidth: 0, color: '#AEBBCB', fontSize: 11, lineHeight: 1.6, textWrap: 'pretty' }}>{d}</span>
         </li>
       ))}
     </ul>
@@ -205,19 +206,6 @@ function useOpenSet(ids) {
   const toggle = (id) => setOpen((s) => ({ ...s, [id]: !s[id] }));
   const toggleAll = () => setOpen(Object.fromEntries(ids.map((id) => [id, !allOpen])));
   return { open, allOpen, toggle, toggleAll };
-}
-
-// Project screenshots: src/photos/projects/ (full ~1600px) + thumbs/ (~720px),
-// listed per project in content.json (items[].screenshots).
-const SHOT_FULL = import.meta.glob('../photos/projects/*.jpg', { eager: true, import: 'default' });
-const SHOT_THUMBS = import.meta.glob('../photos/projects/thumbs/*.jpg', { eager: true, import: 'default' });
-function screenshotsOf(it) {
-  return (it.screenshots || [])
-    .map((m) => {
-      const src = SHOT_FULL[`../photos/projects/${m.file}`];
-      return src ? { ...m, src, thumb: SHOT_THUMBS[`../photos/projects/thumbs/${m.file}`] || src } : null;
-    })
-    .filter(Boolean);
 }
 
 // Shows up to three thumbnails; the third says "+N" when there are more.
@@ -277,7 +265,7 @@ function WorkView({ items }) {
                 <CardLink url={it.url} />
                 <Chevron open={isOpen} />
               </div>
-              {description && <p style={{ margin: '5px 0 0', color: '#96A3B6', fontSize: 10.5, lineHeight: 1.55, textWrap: 'pretty' }}>{description}</p>}
+              {description && <p style={{ margin: '5px 0 0', color: '#96A3B6', fontSize: 11, lineHeight: 1.55, textWrap: 'pretty' }}>{description}</p>}
               {screenshotsOf(it).length > 0 && (
                 <ScreenshotStrip shots={screenshotsOf(it)} onOpen={(i) => setViewer({ photos: screenshotsOf(it), index: i })} />
               )}
@@ -293,7 +281,7 @@ function WorkView({ items }) {
                     <button
                       type="button"
                       className="panel-text-btn"
-                      style={{ marginTop: 10, color: '#60A5FA', fontSize: 10.5 }}
+                      style={{ marginTop: 10, color: '#60A5FA', fontSize: 11 }}
                       onClick={(e) => {
                         e.stopPropagation();
                         setStudy(it);

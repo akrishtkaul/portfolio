@@ -292,22 +292,6 @@
       ]
     },
     {
-      "id": "wastewise",
-      "type": ["project"],
-      "featured": false,
-      "professional": true,
-      "org": null,
-      "role": null,
-      "name": "WasteWise",
-      "dates": "Jun 2026 - Aug 2026",
-      "url": null,
-      "description": "Mobile app helping Town of Hempstead residents navigate area-specific rules for disposing of electronics, furniture, and bulk waste items.",
-      "tags": ["React Native", "Expo", "FastAPI", "Supabase", "Python"],
-      "details": [
-        "Built a mobile app that helps Town of Hempstead residents determine how to properly dispose of different waste types (electronics, furniture, bulk items) based on area-specific rules, letting users look up disposal guidelines, book pickups, and manage requests in one localized place"
-      ]
-    },
-    {
       "id": "storage-buddy",
       "type": ["experience"],
       "featured": false,

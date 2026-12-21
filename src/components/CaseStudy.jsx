@@ -40,7 +40,7 @@ export default function CaseStudy({ item, onClose }) {
     >
       <article
         onClick={(e) => e.stopPropagation()}
-        className="gallery-lightbox-figure"
+        className="gallery-lightbox-figure no-scrollbar"
         role="dialog"
         aria-modal="true"
         aria-label={study.title}
