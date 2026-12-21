@@ -562,12 +562,14 @@ body {
 .np-eq i:nth-child(3) { animation-delay: -600ms; }
 @keyframes npEq { 0%, 100% { height: 3px; } 50% { height: 9px; } }
 @media (prefers-reduced-motion: reduce) { .np-eq i { animation: none; height: 6px; } }
-.about-cols { display: flex; flex-wrap: wrap; gap: 16px 18px; align-items: flex-start; }
+.about-cols { display: flex; flex-wrap: wrap; gap: 16px 18px; align-items: stretch; }
+.about-hint { flex: 1 1 100%; margin: 0; color: #67788F; font-size: 11.5px; font-style: italic; line-height: 1.6; }
 .about-col-bio { flex: 1.4 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 9px; }
 .about-col-side { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-/* Stack box: sized to its chips. Tighter tabs so all five fit on one row. */
-.about-stack { display: flex; flex-direction: column; }
-.about-stack .about-tab { padding: 4px 6px 5px; }
+/* Stack box: tighter tabs so all five fit on one row. */
+/* flex: 1 stretches it down to line up with the end of the bio. */
+.about-stack { flex: 1; display: flex; flex-direction: column; }
+.about-stack .about-tab { padding: 4px 5px 5px; font-size: 10px; }
 /* Short screens (phones in landscape): arrows go back to the sides so the
    photo gets the height, and the caption sits right under it. */
 @media (max-height: 520px) {

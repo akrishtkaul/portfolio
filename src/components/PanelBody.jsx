@@ -90,9 +90,6 @@ function AboutView({ about }) {
         {bioParas.map((p, i) => (
           <p key={i} style={{ margin: 0, color: '#D5DDE8', fontSize: 12, lineHeight: 1.7, textWrap: 'pretty' }}>{p}</p>
         ))}
-        {about.bioHint && !isPlaceholder(about.bioHint) && (
-          <p style={{ margin: '2px 0 0', color: '#67788F', fontSize: 11.5, fontStyle: 'italic', lineHeight: 1.6 }}>{about.bioHint}</p>
-        )}
       </div>
 
       <div className="about-col-side">
@@ -133,6 +130,11 @@ function AboutView({ about }) {
           </div>
         )}
       </div>
+
+      {/* Full-width line under both columns. */}
+      {about.bioHint && !isPlaceholder(about.bioHint) && (
+        <p className="about-hint">{about.bioHint}</p>
+      )}
     </div>
   );
 }
