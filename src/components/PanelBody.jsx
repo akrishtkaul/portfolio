@@ -50,90 +50,88 @@ function AboutView({ about }) {
   const activeStack = skillRows[Math.min(stackTab, skillRows.length - 1)];
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center' }}>
-        <div style={{ position: 'relative', width: 92, flex: 'none' }}>
-          <div className="about-photo" style={{ aspectRatio: '1 / 1', overflow: 'hidden', border: '1px solid #2B4A75', background: '#0D1220' }}>
-            <img src={profilePhoto} alt={about.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+    // Two columns: header + bio on the left; Spotify card, off the clock and
+    // stack on the right (so the card lines up with the boxes under it).
+    // Wraps to one column when the panel is narrow.
+    <div className="about-cols">
+      <div className="about-col-bio">
+        <div style={{ display: 'flex', gap: 14, alignItems: 'center', marginBottom: 6 }}>
+          <div style={{ position: 'relative', width: 92, flex: 'none' }}>
+            <div className="about-photo" style={{ aspectRatio: '1 / 1', overflow: 'hidden', border: '1px solid #2B4A75', background: '#0D1220' }}>
+              <img src={profilePhoto} alt={about.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+            </div>
+            <span className="about-photo-dot" title="online" aria-hidden="true" />
           </div>
-          <span className="about-photo-dot" title="online" aria-hidden="true" />
-        </div>
-        <div style={{ flex: '3 1 190px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
-          <div style={{ fontWeight: 700, fontSize: 21, color: '#E7EDF5', lineHeight: 1.1, letterSpacing: '-0.01em' }}>{about.name}</div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 2, marginTop: 2, fontSize: 10.5, color: '#8A99AE' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <FaMapMarkerAlt style={{ color: '#60A5FA', flex: 'none', width: 11 }} />
-              {about.location}
-            </span>
-            {facts.map((f) => (
-              <span key={f} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <FaGraduationCap style={{ color: '#60A5FA', flex: 'none', width: 11 }} />
-                {f}
+          <div style={{ flex: '0 1 auto', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
+            <div style={{ fontWeight: 700, fontSize: 21, color: '#E7EDF5', lineHeight: 1.1, letterSpacing: '-0.01em' }}>{about.name}</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 2, marginTop: 2, fontSize: 10.5, color: '#8A99AE' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <FaMapMarkerAlt style={{ color: '#60A5FA', flex: 'none', width: 11 }} />
+                {about.location}
               </span>
-            ))}
-          </div>
-          {/* Handles sit in the header, left-aligned under the name. */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginTop: 4 }}>
-            {contacts.map(({ key, icon, label, href }) => (
-              <a key={key} href={href} target="_blank" rel="noreferrer" className="about-link" style={{ flex: "none", padding: "3px 7px", gap: 5, fontSize: 10.5 }}>
-                {icon}
-                <span>{label}</span>
-              </a>
-            ))}
+              {facts.map((f) => (
+                <span key={f} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <FaGraduationCap style={{ color: '#60A5FA', flex: 'none', width: 11 }} />
+                  {f}
+                </span>
+              ))}
+            </div>
+            {/* Handles: compact buttons, left-aligned under the name. */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginTop: 4 }}>
+              {contacts.map(({ key, icon, label, href }) => (
+                <a key={key} href={href} target="_blank" rel="noreferrer" className="about-link" style={{ flex: 'none', padding: '3px 7px', gap: 5, fontSize: 10.5 }}>
+                  {icon}
+                  <span>{label}</span>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
-        <NowPlaying />
+        {bioParas.map((p, i) => (
+          <p key={i} style={{ margin: 0, color: '#D5DDE8', fontSize: 12, lineHeight: 1.7, textWrap: 'pretty' }}>{p}</p>
+        ))}
+        {about.bioHint && !isPlaceholder(about.bioHint) && (
+          <p style={{ margin: '2px 0 0', color: '#67788F', fontSize: 11.5, fontStyle: 'italic', lineHeight: 1.6 }}>{about.bioHint}</p>
+        )}
       </div>
 
-      {/* Two columns: bio on the left; off the clock + stack box on the right.
-          Wraps to one column when the panel is narrow. */}
-      <div className="about-cols">
-        <div className="about-col-bio">
-          {bioParas.map((p, i) => (
-            <p key={i} style={{ margin: 0, color: '#D5DDE8', fontSize: 12, lineHeight: 1.7, textWrap: 'pretty' }}>{p}</p>
-          ))}
-          {about.bioHint && !isPlaceholder(about.bioHint) && (
-            <p style={{ margin: '2px 0 0', color: '#67788F', fontSize: 11.5, fontStyle: 'italic', lineHeight: 1.6 }}>{about.bioHint}</p>
-          )}
-        </div>
-
-        <div className="about-col-side">
-          {hobbies.length > 0 && (
-            <div>
-              <div style={sectionLabel}>off the clock</div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-                {hobbies.map((h) => (
-                  <span key={h} className="about-chip">{h}</span>
-                ))}
-              </div>
+      <div className="about-col-side">
+        <NowPlaying />
+        {hobbies.length > 0 && (
+          <div>
+            <div style={sectionLabel}>off the clock</div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+              {hobbies.map((h) => (
+                <span key={h} className="about-chip">{h}</span>
+              ))}
             </div>
-          )}
+          </div>
+        )}
 
-          {activeStack && (
-            <div className="panel-card about-stack">
-              <div style={{ ...sectionLabel, marginBottom: 8 }}>stack</div>
-              <div className="about-tabs" role="tablist">
-                {skillRows.map((row, i) => (
-                  <button
-                    key={row.label}
-                    type="button"
-                    role="tab"
-                    aria-selected={row === activeStack}
-                    className={`about-tab${row === activeStack ? ' is-active' : ''}`}
-                    onClick={() => setStackTab(i)}
-                  >
-                    {row.label}
-                  </button>
-                ))}
-              </div>
-              <div key={activeStack.label} className="panel-reveal" style={{ display: 'flex', flexWrap: 'wrap', alignContent: 'flex-start', gap: 4, marginTop: 9 }}>
-                {activeStack.items.map((it) => (
-                  <span key={it} className="about-chip">{it}</span>
-                ))}
-              </div>
+        {activeStack && (
+          <div className="panel-card about-stack">
+            <div style={{ ...sectionLabel, marginBottom: 8 }}>stack</div>
+            <div className="about-tabs" role="tablist">
+              {skillRows.map((row, i) => (
+                <button
+                  key={row.label}
+                  type="button"
+                  role="tab"
+                  aria-selected={row === activeStack}
+                  className={`about-tab${row === activeStack ? ' is-active' : ''}`}
+                  onClick={() => setStackTab(i)}
+                >
+                  {row.label}
+                </button>
+              ))}
             </div>
-          )}
-        </div>
+            <div key={activeStack.label} className="panel-reveal" style={{ display: 'flex', flexWrap: 'wrap', alignContent: 'flex-start', gap: 4, marginTop: 9 }}>
+              {activeStack.items.map((it) => (
+                <span key={it} className="about-chip">{it}</span>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

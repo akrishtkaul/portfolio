@@ -549,13 +549,13 @@ body {
 .about-photo-dot { position: absolute; right: -4px; bottom: -4px; width: 12px; height: 12px; border-radius: 50%; background: #60A5FA; border: 2px solid #0B0F1B; animation: aboutPulse 2s ease-out infinite; }
 @media (prefers-reduced-motion: reduce) { .about-photo-dot { animation: none; } }
 /* Spotify "now playing" card in the About header (NowPlaying.jsx). */
-/* Grows to the full row when it wraps under the header on narrow panels. */
-.np-card { flex: 1 1 230px; max-width: 100%; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 8px; background: #0D1220; border: 1px solid #1E2532; color: inherit; text-decoration: none; transition: border-color 160ms ease-out; }
+/* Top of the About panel's right column, same width as the boxes under it. */
+.np-card { display: flex; align-items: center; gap: 8px; padding: 7px; background: #0D1220; border: 1px solid #1E2532; color: inherit; text-decoration: none; transition: border-color 160ms ease-out; }
 .np-card:hover { border-color: #2B4A75; }
-.np-art { width: 52px; height: 52px; flex: none; display: block; object-fit: cover; }
+.np-art { width: 42px; height: 42px; flex: none; display: block; object-fit: cover; }
 .np-label { display: flex; align-items: center; gap: 6px; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #1DB954; margin-bottom: 3px; }
-.np-title { font-size: 11.5px; color: #E7EDF5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.np-artist { font-size: 10.5px; color: #8A99AE; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-title { font-size: 11px; color: #E7EDF5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-artist { font-size: 10px; color: #8A99AE; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .np-eq { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 9px; }
 .np-eq i { width: 2px; background: #1DB954; animation: npEq 900ms ease-in-out infinite; }
 .np-eq i:nth-child(2) { animation-delay: -300ms; }
