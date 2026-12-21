@@ -8,6 +8,7 @@ import Gallery, { Lightbox } from './Gallery';
 import EducationScrapbook from './EducationScrapbook';
 import ExperienceGraph from './ExperienceGraph';
 import CaseStudy from './CaseStudy';
+import NowPlaying from './NowPlaying';
 import { FaEnvelope, FaExternalLinkAlt, FaGithub, FaGraduationCap, FaLinkedin, FaMapMarkerAlt } from 'react-icons/fa';
 
 function stripUrl(url) {
@@ -50,14 +51,14 @@ function AboutView({ about }) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center' }}>
         <div style={{ position: 'relative', width: 92, flex: 'none' }}>
           <div className="about-photo" style={{ aspectRatio: '1 / 1', overflow: 'hidden', border: '1px solid #2B4A75', background: '#0D1220' }}>
             <img src={profilePhoto} alt={about.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
           </div>
           <span className="about-photo-dot" title="online" aria-hidden="true" />
         </div>
-        <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
+        <div style={{ flex: '1 1 220px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
           <div style={{ fontWeight: 700, fontSize: 21, color: '#E7EDF5', lineHeight: 1.1, letterSpacing: '-0.01em' }}>{about.name}</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2, marginTop: 2, fontSize: 10.5, color: '#8A99AE' }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
@@ -81,6 +82,7 @@ function AboutView({ about }) {
             ))}
           </div>
         </div>
+        <NowPlaying />
       </div>
 
       {/* Two columns: bio on the left; off the clock + stack box on the right.
