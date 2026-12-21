@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { FaGithub, FaLinkedin, FaEnvelope, FaArrowLeft, FaLightbulb, FaMapMarkerAlt } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaEnvelope, FaArrowLeft, FaLightbulb, FaMapMarkerAlt, FaExternalLinkAlt } from 'react-icons/fa';
 import content from '../data/content.json';
 import { isPlaceholder } from '../utils/placeholder';
 import logo from '../assets/ak-logo.png';
@@ -13,6 +13,7 @@ import { screenshotsOf } from '../utils/screenshots';
 // How many gallery photos the professional view previews (the viewer can
 // still step through all of them).
 const PHOTO_STRIP_COUNT = 5;
+const isGithub = (url) => /github\.com/.test(url || '');
 
 // Small uppercase eyebrow over a section title.
 function SectionHeading({ eyebrow, title, children }) {
@@ -367,7 +368,7 @@ export default function ProfessionalView() {
               </SectionHeading>
 
               {showcase.length > 0 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+                <div className={`grid grid-cols-1 gap-5 mb-5 ${showcase.length % 3 === 0 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
                   {showcase.map((item, idx) => {
                     const shots = screenshotsOf(item);
                     return (
@@ -395,11 +396,11 @@ export default function ProfessionalView() {
                                 href={item.url}
                                 target="_blank"
                                 rel="noreferrer"
-                                aria-label={`${item.name} on GitHub`}
-                                title="View code"
+                                aria-label={isGithub(item.url) ? `${item.name} on GitHub` : `${item.name} website`}
+                                title={isGithub(item.url) ? 'View code' : 'Visit site'}
                                 className="flex-none mt-1 text-[#67788F] hover:text-[#60A5FA] transition-colors"
                               >
-                                <FaGithub className="text-lg" />
+                                {isGithub(item.url) ? <FaGithub className="text-lg" /> : <FaExternalLinkAlt className="text-base" />}
                               </a>
                             )}
                           </div>

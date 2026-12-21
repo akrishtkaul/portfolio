@@ -99,6 +99,8 @@ export default function Scene() {
 
   const handleEnter = useCallback(() => {
     setEntered(true);
+    // Land on the About panel rather than the bare desktop / chat box.
+    setApp('about');
     // This gesture (the boot sequence's "press any key or click to
     // continue") is what BackgroundMusic waits for to start playback.
     window.dispatchEvent(new Event('pixel-desk-entered'));

@@ -72,7 +72,8 @@ To add photos: `npm run photos -- <path>`. It resizes, strips all metadata (GPS 
 - **WasteWise was removed entirely** (Dec 20, 2026; owner: "bad project, we have stronger stuff"). Don't add it back. FitBro and StonksGPT are the featured projects.
 - **Minishell date** is a guess ("2026").
 - **Mobile:** the photo viewer was checked at phone sizes (portrait: arrows below, photo height capped so the caption is clear; landscape/short screens: arrows on the sides). The owner is testing the rest on a real phone (timeline, showcase cards, scrapbook, git graph).
-- **More project screenshots:** owner plans to add more (Glug, Add Up Cafe) to the "projects" album. Glug stays an Experience item (Founding Engineer reads stronger than a side project); once it has screenshots, give it `"type": ["experience", "project"]` and `professional: true` so it also gets a showcase card. Photos of the owner at the gallery spots should go in the Gallery, not About.
+- **Glug screenshots (added Dec 20, 2026):** from the Photos album "glug"; Glug is now `["experience", "project"]` with a showcase card titled "Wine Discovery iOS App (Glug)". `glug-cover.jpg` is a composed image (feed, profile, scanner side by side on Glug's cream background, made with a small Swift/CoreGraphics script), because tall phone screenshots crop badly in 16:9 frames; the owner prefers it over the glug-wine.com hero. The screenshots show real Glug users' names/photos; flagged to the owner. Add Up Cafe screenshots still to come.
+- **Laptop opens on About** after the boot screen (Scene.jsx `handleEnter`).
 - **Storage Buddy:** card title stays "Full Stack Intern" (confirmed); the Build Lab club tag says "first full-stack engineer · Storage Buddy" on purpose.
 - **Branch `og-2025`** (local only, not pushed): the first version of the site from Aug 17, 2025 (commit `030d198`), kept to compare progress.
 

@@ -130,12 +130,18 @@
     },
     {
       "id": "glug",
-      "type": ["experience"],
+      "type": ["experience", "project"],
+      "screenshots": [
+        { "file": "glug-cover.jpg", "caption": "Glug · feed, profile, and scanner" },
+        { "file": "glug-feed.jpg", "caption": "Glug · friends' feed" },
+        { "file": "glug-profile.jpg", "caption": "Glug · profile and taste match" },
+        { "file": "glug-scanner.jpg", "caption": "Glug · wine list and bottle scanner" }
+      ],
       "featured": true,
       "professional": true,
       "org": "Glug",
       "role": "Founding Engineer",
-      "name": "Wine Discovery iOS App",
+      "name": "Wine Discovery iOS App (Glug)",
       "dates": "Sep 2026 - Present",
       "url": "https://www.glug-wine.com/",
       "description": "Beli-style social wine app for iOS, launched in December 2026 and now at 200+ users.",
