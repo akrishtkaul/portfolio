@@ -554,6 +554,7 @@ body {
 .np-card:hover { border-color: #2B4A75; }
 .np-art { width: 42px; height: 42px; flex: none; display: block; object-fit: cover; }
 .np-label { display: flex; align-items: center; gap: 6px; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #1DB954; margin-bottom: 3px; }
+.np-label-text { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .np-title { font-size: 11px; color: #E7EDF5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .np-artist { font-size: 10px; color: #8A99AE; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .np-eq { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 9px; }

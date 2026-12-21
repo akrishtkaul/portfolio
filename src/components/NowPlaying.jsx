@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
 import { FaSpotify } from 'react-icons/fa';
+import content from '../data/content.json';
 
 // What the owner is listening to on Spotify (api/now-playing.js), shown in
 // the About header. Polls every 10s while visible. Renders nothing if the
 // API isn't reachable (plain `npm run dev`) or not configured, so it never
 // leaves an empty box.
 const POLL_MS = 10_000;
+// Named, so it isn't mistaken for the site's own background music.
+const FIRST_NAME = content.about.name.split(' ')[0];
 
 export default function NowPlaying() {
   const [track, setTrack] = useState(null);
@@ -55,7 +58,7 @@ export default function NowPlaying() {
           ) : (
             <FaSpotify style={{ flex: 'none' }} />
           )}
-          {track.playing ? 'listening to' : 'last played'}
+          <span className="np-label-text">{track.playing ? `${FIRST_NAME} is listening to` : `${FIRST_NAME} last played`}</span>
         </div>
         <div className="np-title">{track.title}</div>
         <div className="np-artist">{track.artist}</div>
