@@ -58,7 +58,7 @@ function AboutView({ about }) {
           </div>
           <span className="about-photo-dot" title="online" aria-hidden="true" />
         </div>
-        <div style={{ flex: '1 1 220px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
+        <div style={{ flex: '3 1 190px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
           <div style={{ fontWeight: 700, fontSize: 21, color: '#E7EDF5', lineHeight: 1.1, letterSpacing: '-0.01em' }}>{about.name}</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2, marginTop: 2, fontSize: 10.5, color: '#8A99AE' }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
@@ -73,9 +73,9 @@ function AboutView({ about }) {
             ))}
           </div>
           {/* Handles sit in the header, left-aligned under the name. */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 4 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginTop: 4 }}>
             {contacts.map(({ key, icon, label, href }) => (
-              <a key={key} href={href} target="_blank" rel="noreferrer" className="about-link" style={{ flex: "none", padding: "5px 9px" }}>
+              <a key={key} href={href} target="_blank" rel="noreferrer" className="about-link" style={{ flex: "none", padding: "3px 7px", gap: 5, fontSize: 10.5 }}>
                 {icon}
                 <span>{label}</span>
               </a>
