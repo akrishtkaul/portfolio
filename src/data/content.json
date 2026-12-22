@@ -174,9 +174,9 @@
       "tags": ["STM32", "Altium", "PCB Design", "RS-485", "SPI", "C"],
       "details": [
         "Picked the STM32L412 and ran the 4.3\" 480x272 display over dual SPI at 30 MHz, the display's top clock, instead of moving to a pricier quad-SPI chip",
-        "Full-duplex RS-485 link to the car through a quick-release push-pull RJ45 connector, with a custom COBS-framed packet protocol and ACKs",
-        "Input protection on the 24 V feed: buck converter to 3.3 V, fuse, reverse-polarity P-MOSFET with a Zener gate clamp, TVS/ESD diodes, and a current monitor read by the MCU's ADC",
-        "Driver controls: 5 buttons and 3 latching switches (torque/power, traction control, regen) for torque-limit and traction-control adjustment, plus an SD card for logging"
+        "Wired the MCU's full-duplex RS-485 link to the car, with a custom COBS-framed packet protocol and ACKs",
+        "Wired the driver controls into the MCU: 5 buttons and 3 latching switches (torque/power, traction control, regen) for torque-limit and traction-control adjustment, plus an SD card for logging",
+        "Laid out the full board in Altium"
       ]
     },
     {
