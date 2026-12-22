@@ -159,7 +159,7 @@
       "screenshots": [
         { "file": "fsae-dash-pcb.jpg", "caption": "Dashboard PCB layout" },
         { "file": "fsae-dash-schematic.jpg", "caption": "MCU schematic: STM32L412, SD card, driver inputs" },
-        { "file": "fsae-dash-cad.jpg", "caption": "Steering wheel CAD with the dashboard PCB mounted (CAD by a teammate)" }
+        { "file": "fsae-dash-cad.jpg", "caption": "Steering wheel CAD with the dashboard PCB mounted" }
       ],
       "type": ["project"],
       "featured": true,
@@ -170,7 +170,7 @@
       "appName": "FSAE Dash",
       "dates": "Sep 2026 - Present",
       "url": null,
-      "description": "Custom steering-wheel PCB for Columbia FSAE's 2027 car: an STM32L412 drives a 4.3\" touchscreen, reads the driver's buttons, switches, and knobs, and talks to the car over RS-485.",
+      "description": "Custom steering-wheel PCB for Columbia FSAE's 2027 car, built on a team of 3: an STM32L412 drives a 4.3\" touchscreen, reads the driver's buttons, switches, and knobs, and talks to the car over RS-485.",
       "tags": ["STM32", "Altium", "PCB Design", "RS-485", "SPI", "C"],
       "details": [
         "Picked the STM32L412 and ran the 4.3\" 480x272 display over dual SPI at 30 MHz, the display's top clock, instead of moving to a pricier quad-SPI chip",
