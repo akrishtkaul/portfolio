@@ -27,6 +27,23 @@ const ME_PHOTOS = [
   { file: 'billiards.jpg', ...meUrl('billiards.jpg') },
 ].filter((m) => m.src);
 
+// Bio paragraphs split into words; each word brightens as the reader scrolls
+// past it (--p from useScrollFx's "read" mode on the wrapper, --i per word).
+function ReadingText({ paras, note }) {
+  let i = 0;
+  const words = (text) => text.split(/\s+/).map((w) => (
+    <span key={i} className="pv-word" style={{ '--i': i++ }}>{w} </span>
+  ));
+  const body = paras.map((p, k) => <p key={k}>{words(p)}</p>);
+  const tail = note ? <p className="text-[#7C8CA3] italic">{words(note)}</p> : null;
+  return (
+    <div data-fx="read" className="pv-read space-y-4 text-[#B8C4D4] text-base md:text-lg leading-relaxed" style={{ '--n': i }}>
+      {body}
+      {tail}
+    </div>
+  );
+}
+
 // Splits a word into letters that rise in one after another when the view opens.
 function Letters({ text }) {
   return [...text].map((ch, i) => (
@@ -334,17 +351,14 @@ export default function ProfessionalView() {
             <section className="w-full max-w-5xl mx-auto px-6 pt-10 pb-20">
               <SectionHeading index="01" eyebrow="About" title={<>Hey, I&apos;m <span className="text-[#60A5FA]">{firstName}</span></>} />
               <div className="grid grid-cols-1 md:grid-cols-[1fr_340px] gap-10 md:gap-14">
-                <FadeUpCard className="space-y-5">
-                  <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-[#8A99AE]">
+                <div className="space-y-5">
+                  <FadeUpCard className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-[#8A99AE]">
                     <span><FaMapMarkerAlt className="inline -mt-0.5 mr-1.5 text-[#60A5FA]" />{about.location}</span>
                     {(about.quickFacts || []).map((f) => <span key={f}>{f}</span>)}
-                  </div>
-                  <div className="space-y-4 text-[#B8C4D4] text-base md:text-lg leading-relaxed">
-                    {bioParas.map((p, i) => <p key={i}>{p}</p>)}
-                    {personalNote && <p className="text-[#7C8CA3] italic">{personalNote}</p>}
-                  </div>
+                  </FadeUpCard>
+                  <ReadingText paras={bioParas} note={personalNote} />
                   {education && (
-                    <div className="pt-5 border-t border-[#1E2532]">
+                    <FadeUpCard delay={80} className="pt-5 border-t border-[#1E2532]">
                       <span className="text-[#67788F] uppercase tracking-widest text-xs">Education</span>
                       <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-base md:text-lg">
                         <span className="text-[#E7EDF5] font-semibold">{education.school}</span>
@@ -354,15 +368,21 @@ export default function ProfessionalView() {
                           <span className="text-[#60A5FA] font-medium">{(education.professionalHonors ?? education.honors).join(' · ')}</span>
                         )}
                       </div>
-                    </div>
+                    </FadeUpCard>
                   )}
                   <div className="pt-2 flex flex-wrap items-center gap-3">
-                    <SocialLink href={about.contact.github} label="GitHub"><FaGithub className="text-lg" /></SocialLink>
-                    <SocialLink href={about.contact.linkedin} label="LinkedIn"><FaLinkedin className="text-lg" /></SocialLink>
-                    <SocialLink href={`mailto:${about.contact.email}`} label="Email"><FaEnvelope className="text-lg" /></SocialLink>
+                    {[
+                      [about.contact.github, 'GitHub', <FaGithub key="g" className="text-lg" />],
+                      [about.contact.linkedin, 'LinkedIn', <FaLinkedin key="l" className="text-lg" />],
+                      [`mailto:${about.contact.email}`, 'Email', <FaEnvelope key="e" className="text-lg" />],
+                    ].map(([href, label, icon], k) => (
+                      <FadeUpCard key={label} delay={160 + k * 90}>
+                        <SocialLink href={href} label={label}>{icon}</SocialLink>
+                      </FadeUpCard>
+                    ))}
                   </div>
-                </FadeUpCard>
-                <FadeUpCard delay={120} className="flex flex-col gap-8 md:pt-1">
+                </div>
+                <div className="flex flex-col gap-8 md:pt-1">
                   {ME_PHOTOS.length > 0 && (
                     <div className="pv-collage" data-fx="pass">
                       {ME_PHOTOS.map((m, i) => (
@@ -379,10 +399,11 @@ export default function ProfessionalView() {
                     </div>
                   )}
                   {/* A little window into the pixel desk: the site's other half. */}
+                  <FadeUpCard delay={250} className="md:mt-auto">
                   <button
                     type="button"
                     onClick={handleClose}
-                    className="group md:mt-auto mx-auto block w-full max-w-[360px] overflow-hidden rounded-xl border border-[#232B3A] bg-[#0B0F1B] text-left transition-colors hover:border-[#2B4A75]"
+                    className="group mx-auto block w-full max-w-[360px] overflow-hidden rounded-xl border border-[#232B3A] bg-[#0B0F1B] text-left transition-colors hover:border-[#2B4A75]"
                     aria-label="Explore the pixel desk version of this site"
                   >
                     <div className="flex items-center gap-1.5 border-b border-[#1A2130] px-3 py-2">
@@ -405,7 +426,8 @@ export default function ProfessionalView() {
                       <span className="text-[#60A5FA] transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
                     </div>
                   </button>
-                </FadeUpCard>
+                  </FadeUpCard>
+                </div>
               </div>
             </section>
 
@@ -444,7 +466,7 @@ export default function ProfessionalView() {
                     const current = !incoming && /present/i.test(dates || '');
                     const lit = idx <= xpActive;
                     return (
-                      <li key={item.id} data-fx="focus" data-xp className={`pv-xp-item${idx === xpActive ? ' is-active' : ''}`}>
+                      <li key={item.id} data-fx={idx === experienceItems.length - 1 ? 'focus-end' : 'focus'} data-xp className={`pv-xp-item${idx === xpActive ? ' is-active' : ''}`}>
                         <span
                           aria-hidden="true"
                           className={`pv-xp-node ${incoming ? 'is-incoming' : ''} ${lit ? 'is-lit' : ''}`}
@@ -479,7 +501,7 @@ export default function ProfessionalView() {
             </section>
 
             {/* ---------- Projects: featured cards stack on top of each other as you scroll ---------- */}
-            <section className="w-full max-w-6xl mx-auto px-6 pt-16 pb-10">
+            <section className="w-full max-w-6xl mx-auto px-6 pt-28 md:pt-40 pb-10">
               <SectionHeading index="03" eyebrow="Projects" title="Things I've built">
                 <a
                   href={about.contact.github}

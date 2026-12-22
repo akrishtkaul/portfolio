@@ -9,6 +9,8 @@ const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 //   pass   0 when the element's top hits the bottom of the screen, 1 when its bottom leaves the top
 //   center how far the middle of the screen has travelled down the element
 //   focus  1 when the element is centred on screen, falling to 0 away from it
+//   focus-end  like focus, but stays at 1 once it has passed the centre (the last item of a list)
+//   read   for word-by-word text: 0 when the top is 85% down the screen, 1 when the bottom reaches the middle
 //   cover  for stacked sticky cards: 0 until the next sibling rises into view, 1 once it fully covers this one
 // The scroller itself gets `--sp`, overall scroll progress.
 export default function useScrollFx(scrollerRef, enabled, onFrame) {
@@ -37,11 +39,15 @@ export default function useScrollFx(scrollerRef, enabled, onFrame) {
           case 'center':
             p = clamp((vh / 2 - r.top) / r.height);
             break;
-          case 'focus': {
+          case 'focus':
+          case 'focus-end': {
             const c = r.top + r.height / 2;
-            p = 1 - Math.min(1, Math.abs(c - vh / 2) / (vh * 0.55));
+            p = el.dataset.fx === 'focus-end' && c < vh / 2 ? 1 : 1 - Math.min(1, Math.abs(c - vh / 2) / (vh * 0.55));
             break;
           }
+          case 'read':
+            p = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.35));
+            break;
           case 'cover': {
             const next = el.nextElementSibling;
             if (!next) { p = 0; break; }

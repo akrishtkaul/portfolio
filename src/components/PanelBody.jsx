@@ -2,7 +2,7 @@ import { useState } from 'react';
 import content from '../data/content.json';
 import { isPlaceholder } from '../utils/placeholder';
 import { screenshotsOf } from '../utils/screenshots';
-import profilePhoto from '../assets/akrisht_professional.jpg';
+import profilePhoto from '../assets/akrisht_bar.jpg';
 import Assistant from './Assistant';
 import Gallery, { Lightbox } from './Gallery';
 import EducationScrapbook from './EducationScrapbook';
