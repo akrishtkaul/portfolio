@@ -34,7 +34,9 @@ export default function LoadingScreen({ onEnter, mobile }) {
     <div
       role="button"
       tabIndex={0}
-      onClick={onEnter}
+      // On phones a tap (or an impatient double tap) during boot also opens the
+      // professional view instead of dropping into the desk.
+      onClick={mobile ? () => window.dispatchEvent(new Event('pixel-desk-open-professional')) : onEnter}
       style={{
         position: 'absolute',
         inset: 0,
