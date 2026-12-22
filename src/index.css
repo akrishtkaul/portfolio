@@ -514,16 +514,16 @@ body {
 .xp-commit:hover, .xp-commit.is-lit, .xp-commit:focus-visible { background: rgba(96, 165, 250, 0.05); }
 .xp-commit:focus-visible { box-shadow: inset 0 0 0 1px #2B4A75; }
 .xp-body { flex: 1; min-width: 0; padding: 6px 6px 7px 0; }
-.xp-line1 { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; min-height: 14px; }
+.xp-line1 { display: flex; align-items: center; gap: 7px; min-height: 14px; min-width: 0; }
 .xp-hash { color: #4E6A93; font-size: 10px; flex: none; }
-.xp-org { color: #E7EDF5; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.xp-dates { margin-left: auto; flex: none; color: #67788F; font-size: 10px; }
+.xp-org { color: #E7EDF5; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.xp-dates { margin-left: auto; flex: none; color: #67788F; font-size: 10px; white-space: nowrap; }
 .xp-ref { flex: none; font-size: 9.5px; padding: 1px 5px; border: 1px solid #23324A; border-radius: 3px; color: #8A99AE; }
 .xp-ref-now { color: #93C5FD; border-color: #2B4A75; }
 .xp-ref-tag { color: #60A5FA; border-color: #2B4A75; border-style: dashed; }
 .xp-ref-head { color: #0B0F1B; background: #60A5FA; border-color: #60A5FA; font-weight: 700; }
-.xp-line2 { margin-top: 2px; font-size: 11px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.xp-role { color: #60A5FA; }
+.xp-line2 { display: flex; align-items: baseline; gap: 10px; margin-top: 2px; font-size: 11px; line-height: 1.4; min-width: 0; }
+.xp-role { color: #60A5FA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .xp-desc { color: #67788F; font-size: 10.5px; line-height: 1.5; margin-bottom: 5px; }
 .xp-diff { margin-top: 8px; padding: 8px 9px 9px; background: #0D1220; border: 1px solid #1E2532; border-left: 2px solid #2B4A75; cursor: auto; }
 .xp-diff-head { font-size: 10px; color: #93C5FD; margin-bottom: 6px; }
@@ -533,11 +533,11 @@ body {
 .xp-link:hover { color: #60A5FA; }
 @keyframes xpIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .xp-row { animation: none; } }
-/* Phones: hash + company on the first line, then date + tag, so every commit has the same three lines. */
+/* Phones: role and date stack, left-aligned, so every commit has the same three lines. */
 @media (max-width: 640px) {
-  .xp-line1::after { content: ''; flex-basis: 100%; order: 1; }
-  .xp-dates { order: 2; margin-left: 0; }
-  .xp-ref { order: 3; }
+  .xp-line2 { flex-direction: column; align-items: flex-start; gap: 1px; }
+  .xp-role { max-width: 100%; }
+  .xp-dates { margin-left: 0; }
 }
 
 /* ---------- About panel: status dot, stack tabs ---------- */

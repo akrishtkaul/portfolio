@@ -307,10 +307,10 @@ export default function ExperienceGraph({ items }) {
                   <span className="xp-hash">{hashOf(id)}</span>
                   <span className="xp-org">{it.org}</span>
                   <span className={`xp-ref xp-ref-${ref.split(':')[0]}`}>{ref}</span>
-                  <span className="xp-dates">{it.dates}</span>
                 </div>
                 <div className="xp-line2">
                   <span className="xp-role">{it.role}</span>
+                  <span className="xp-dates">{it.dates}</span>
                 </div>
                 {isOpen && <Diff it={it} onStudy={setStudy} />}
               </div>
