@@ -170,7 +170,7 @@
       "appName": "FSAE Dash",
       "dates": "Sep 2026 - Present",
       "url": null,
-      "description": "Custom steering-wheel PCB for Columbia FSAE's 2027 car, built on a team of 3: an STM32L412 drives a 4.3\" touchscreen, reads the driver's buttons, switches, and knobs, and talks to the car over RS-485.",
+      "description": "Custom steering-wheel PCB for Columbia FSAE's 2027 car, built on a team of 3. I designed the STM32L412 MCU circuit and everything around it, then did the board layout. The MCU drives a 4.3\" touchscreen, reads the driver's buttons, switches, and knobs, and talks to the car over RS-485.",
       "tags": ["STM32", "Altium", "PCB Design", "RS-485", "SPI", "C"],
       "details": [
         "Picked the STM32L412 and ran the 4.3\" 480x272 display over dual SPI at 30 MHz, the display's top clock, instead of moving to a pricier quad-SPI chip",
