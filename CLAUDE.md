@@ -70,12 +70,14 @@ To add photos: `npm run photos -- <path>`. It resizes, strips all metadata (GPS 
 
 ## Open ideas / possible next steps
 
-- **Next up: photos for the projects** (owner's call, Dec 22, 2026). The professional view's stacked project cards only exist for items with `screenshots`, so these would turn into full cards. Drop files in Drive `portfolio-photos/projects/`, then add them to `src/photos/projects/` and `items[].screenshots`:
-  - **FSAE steering wheel dashboard: done** (Dec 22, 2026). New item `fsae-dash` (first stacked card) with wheel CAD, PCB layout, and MCU schematic; facts come from the owner's LV Dash design doc (`~/Downloads/LV Dash.docx`). Its app icon `public/icons/apps/fsae-dash.png` is a Gemini F1-wheel sprite (background removed, cell-sampled to 32x32 with a small CoreGraphics Swift script). Still wanted: real photos (the car, the BMS board, the dashboard running, the owner in the shop).
-  - **Add Up Cafe:** app screenshots (still owed).
-  - **Minishell:** a terminal screenshot or short recording of it running.
-  - **Tire Model Surrogate:** a plot of the model's fit vs. real tire data, or the training/results chart.
-- **Phone check passed** (owner, Dec 22, 2026) for the immersive professional view.
+- **Next steps (owner will tackle later, not urgent; listed Dec 22, 2026).** In order of impact:
+  1. **Real FSAE dashboard photos:** once the board is built, the assembled PCB, the display running, the owner at the car. Add to `items[fsae-dash].screenshots` (first stacked card; the CAD/PCB/schematic images are there now, from the owner's LV Dash design doc `~/Downloads/LV Dash.docx`). Real BMS board photos would help too.
+  2. **Screenshots for the three picture-less projects:** Add Up Cafe (app screenshots), Minishell (terminal screenshot or short recording), Tire Model Surrogate (model fit vs. real tire data, or the training/results chart). Any project with `screenshots` automatically becomes a stacked card in the professional view and moves up the laptop projects panel. Drop files in Drive `portfolio-photos/projects/`.
+  3. **Dashboard write-up:** a `caseStudy` for `fsae-dash` from the LV Dash doc: dual SPI vs. quad SPI (kept the STM32L412, 30 MHz display clock), IDC vs. FFC display connector (chose IDC for connection stability), RS-485 with a custom COBS packet protocol, input protection. Only use what the owner confirms; the doc is a team log, so credit for some parts (buck converter, Ethernet connector) belongs to teammates.
+  4. **Finish the BMS write-up:** the owner needs to answer what the 500 ms SPI timeout triggers (open contactors, retry, CAN fault?) and how it relates to the 10 ms contactor response.
+  5. **New headshot:** the owner has a new look but no photos yet. When they do, swap the professional view hero (`src/photos/me/bar.jpg`, `HERO_PHOTO` in ProfessionalView.jsx) and possibly the laptop About photo (currently the suit headshot; the owner tried the bar photo there and disliked it).
+- **Dashboard app icon:** `public/icons/apps/fsae-dash.png` is a Gemini F1-wheel sprite, cut to 32x32 by sampling each grid cell and keeping the PNG's own transparency (a small CoreGraphics Swift script; reuse that approach for future Gemini icons). `appName` "FSAE Dash".
+- **Phone check passed** (owner, Dec 22, 2026) for the immersive professional view, including load speed; no performance work needed.
 - **Bio fade** in the professional view's About was toned down (words never drop below half opacity); owner found the full fade too strong.
 
 - **Glug link:** `items[glug].url` is the website, https://www.glug-wine.com/ (set Dec 20, 2026). No App Store link yet.
