@@ -58,7 +58,7 @@ const HINT_STYLE = {
 
 export default function Scene() {
   const [app, setApp] = useState(null);
-  const [mobile, setMobile] = useState(false);
+  const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 900px)').matches);
   const [vw, setVw] = useState(window.innerWidth);
   const [vh, setVh] = useState(window.innerHeight);
   const [expanded, setExpanded] = useState(false);

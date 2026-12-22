@@ -10,9 +10,10 @@ export default function LoadingScreen({ onEnter, mobile }) {
   // prefers-reduced-motion, where they show with no animation at all).
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const startDelay = reducedMotion ? 0 : BOOT_ANIMATION_DURATION_MS;
-    // Phones skip the countdown: the desk scene isn't drawn below 900px, so
-    // the professional view is the better first stop there.
+    // Phones skip the boot animation and countdown and go straight to the
+    // professional view: the desk scene isn't drawn below 900px. (A 0ms
+    // timeout still runs after ProfessionalView has added its listener.)
+    const startDelay = mobile || reducedMotion ? 0 : BOOT_ANIMATION_DURATION_MS;
     const startTimer = setTimeout(() => setCountdown(mobile ? 0 : AUTO_ADVANCE_SECONDS), startDelay);
     return () => clearTimeout(startTimer);
   }, [mobile]);
