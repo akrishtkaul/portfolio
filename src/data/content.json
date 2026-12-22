@@ -159,7 +159,7 @@
       "screenshots": [
         { "file": "fsae-dash-pcb.jpg", "caption": "Dashboard PCB layout" },
         { "file": "fsae-dash-schematic.jpg", "caption": "MCU schematic: STM32L412, SD card, driver inputs" },
-        { "file": "fsae-dash-cad.jpg", "caption": "Steering wheel CAD with the dashboard PCB mounted" }
+        { "file": "fsae-dash-cad.jpg", "caption": "Steering wheel CAD with the dashboard PCB mounted (CAD by a teammate)" }
       ],
       "type": ["project"],
       "featured": true,
