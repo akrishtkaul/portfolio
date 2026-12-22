@@ -11,9 +11,11 @@ export default function LoadingScreen({ onEnter, mobile }) {
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const startDelay = reducedMotion ? 0 : BOOT_ANIMATION_DURATION_MS;
-    const startTimer = setTimeout(() => setCountdown(AUTO_ADVANCE_SECONDS), startDelay);
+    // Phones skip the countdown: the desk scene isn't drawn below 900px, so
+    // the professional view is the better first stop there.
+    const startTimer = setTimeout(() => setCountdown(mobile ? 0 : AUTO_ADVANCE_SECONDS), startDelay);
     return () => clearTimeout(startTimer);
-  }, []);
+  }, [mobile]);
 
   useEffect(() => {
     if (countdown === null) return;
@@ -57,7 +59,9 @@ export default function LoadingScreen({ onEnter, mobile }) {
             animationDelay: `${BOOT_ANIMATION_DURATION_MS}ms`,
           }}
         >
-          {countdown === null
+          {mobile && countdown !== null
+            ? 'opening the resume view…'
+            : countdown === null
             ? mobile
               ? 'or tap resume view (bottom left) for the quick professional version'
               : 'or click the logo (top left) for a quick, professional view'
