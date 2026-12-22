@@ -2,7 +2,7 @@ import { useState } from 'react';
 import content from '../data/content.json';
 import { isPlaceholder } from '../utils/placeholder';
 import { screenshotsOf } from '../utils/screenshots';
-import profilePhoto from '../assets/akrisht_bar.jpg';
+import profilePhoto from '../assets/akrisht_professional.jpg';
 import Assistant from './Assistant';
 import Gallery, { Lightbox } from './Gallery';
 import EducationScrapbook from './EducationScrapbook';
@@ -60,7 +60,6 @@ function AboutView({ about }) {
             <div className="about-photo" style={{ aspectRatio: '1 / 1', overflow: 'hidden', border: '1px solid #2B4A75', background: '#0D1220' }}>
               <img src={profilePhoto} alt={about.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
             </div>
-            <span className="about-photo-dot" title="online" aria-hidden="true" />
           </div>
           <div style={{ flex: '1 1 auto', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
             <div style={{ fontWeight: 700, fontSize: 21, color: '#E7EDF5', lineHeight: 1.1, letterSpacing: '-0.01em' }}>{about.name}</div>
