@@ -70,6 +70,14 @@ To add photos: `npm run photos -- <path>`. It resizes, strips all metadata (GPS 
 
 ## Open ideas / possible next steps
 
+- **Next up: photos for the projects** (owner's call, Dec 22, 2026). The professional view's stacked project cards only exist for items with `screenshots`, so these would turn into full cards. Drop files in Drive `portfolio-photos/projects/`, then add them to `src/photos/projects/` and `items[].screenshots`:
+  - **FSAE steering wheel dashboard: done** (Dec 22, 2026). New item `fsae-dash` (first stacked card) with wheel CAD, PCB layout, and MCU schematic; facts come from the owner's LV Dash design doc (`~/Downloads/LV Dash.docx`). Its app icon `public/icons/apps/fsae-dash.png` is a Gemini F1-wheel sprite (background removed, cell-sampled to 32x32 with a small CoreGraphics Swift script). Still wanted: real photos (the car, the BMS board, the dashboard running, the owner in the shop).
+  - **Add Up Cafe:** app screenshots (still owed).
+  - **Minishell:** a terminal screenshot or short recording of it running.
+  - **Tire Model Surrogate:** a plot of the model's fit vs. real tire data, or the training/results chart.
+- **Phone check passed** (owner, Dec 22, 2026) for the immersive professional view.
+- **Bio fade** in the professional view's About was toned down (words never drop below half opacity); owner found the full fade too strong.
+
 - **Glug link:** `items[glug].url` is the website, https://www.glug-wine.com/ (set Dec 20, 2026). No App Store link yet.
 - **Project links:** FitBro, StonksGPT (`Tobbs2005/StonksGPT`, a teammate's repo), Add Up Cafe, and What Makes Songs Pop link to GitHub. The Glug repo is private (don't link). Minishell and Tire Model Surrogate have no repo on GitHub yet.
 - **WasteWise was removed entirely** (Dec 20, 2026; owner: "bad project, we have stronger stuff"). Don't add it back. FitBro and StonksGPT are the featured projects.

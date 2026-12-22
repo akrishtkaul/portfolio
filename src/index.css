@@ -659,8 +659,8 @@ body {
 .pv-collage-2 { left: 12%; bottom: 0; width: 76%; aspect-ratio: 4 / 3; z-index: 3; transform: translateY(calc((var(--p, 0.5) - 0.5) * 20px)) rotate(-1deg); }
 .pv-collage-2 img { object-position: 50% 60%; }
 
-/* About bio: words brighten as you scroll through them (a soft window ~8 words wide) */
-.pv-word { opacity: clamp(0.16, calc((var(--p, 1) * (var(--n, 1) + 8) - var(--i, 0)) / 8), 1); transition: opacity 120ms linear; }
+/* About bio: words brighten as you scroll through them. Kept subtle (never below half opacity) so it doesn't read as loading. */
+.pv-word { opacity: clamp(0.5, calc(0.5 + (var(--p, 1) * (var(--n, 1) + 12) - var(--i, 0)) / 24), 1); transition: opacity 120ms linear; }
 
 /* About photos follow the scroll both ways: they fly in tilted as the section arrives and
    scatter up and out as it leaves (--p from the collage's "pass" mode). */
